@@ -369,6 +369,11 @@
     let coinValue = 1;
     let currentLevel = 1;
     let obstacleSpawnChance = 0.009;
+    // 🔥 ヘルモードの岩・カラスの数の調整
+    //   HELL_SPAWN_CHANCE：1フレームごとの出現確率（大きいほど次の障害物がすぐ出る）
+    //   HELL_GAP_FRAMES  ：前の障害物と最低これだけ（フレーム分）離す。小さいほど詰まって出る（前は画面から消えるまで次が出なかった）
+    const HELL_SPAWN_CHANCE = 0.1;
+    const HELL_GAP_FRAMES = 18;
     const speedMap = [0, 3.5, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.5, 13.0, 14.0];
     let isPaused = false;
     let confirmTitle = false;   // 「タイトル画面に戻りますか？」の確認中
@@ -1008,7 +1013,7 @@
       }
       else if (mode === 'HELL') { 
         coinValue =  10; 
-        obstacleSpawnChance = 0.045;
+        obstacleSpawnChance = HELL_SPAWN_CHANCE;
       }
       else { 
         coinValue = 1; 
@@ -1874,7 +1879,7 @@
       
       let canSpawn = true;
       if (obstacles.length > 0) {
-        let requiredDistance = 30 * gameSpeed;
+        let requiredDistance = (gameMode === 'HELL' ? HELL_GAP_FRAMES : 30) * gameSpeed;
         if ((240 - obstacles[obstacles.length - 1].x) < requiredDistance) {
           canSpawn = false;
         }
