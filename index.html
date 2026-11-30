@@ -2253,7 +2253,18 @@
     }
     window.addEventListener("resize", resizeGame);
     
+    // ⌨️ キーの押しっぱなし対策：押し続けても、2回目以降（オートリピート）は無視する。
+    //    リプレイやジャンプは、いったんキーを離して「押し直した」ときだけ反応する
+    const heldKeys = {};
+    window.addEventListener("keyup", function(e) { delete heldKeys[e.code]; });
+    window.addEventListener("blur", function() { for (const k in heldKeys) delete heldKeys[k]; });
     window.addEventListener("keydown", function(e) { 
+      if (e.repeat || heldKeys[e.code]) {   // 押しっぱなしで繰り返し届くキー入力は、何もしない
+        heldKeys[e.code] = true;
+        if (e.code === "Space" || e.code === "ArrowUp" || e.code === "Enter") e.preventDefault();
+        return;
+      }
+      heldKeys[e.code] = true;
       if (isReviving) { 
         if (e.code === "Space" || e.code === "Enter") e.preventDefault();
         return;
