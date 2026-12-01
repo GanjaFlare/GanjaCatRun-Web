@@ -914,7 +914,10 @@
       [["btnA", true], ["btnB", false]].forEach(function(pr) {
         const el = document.getElementById(pr[0]);
         if (!el) return;
-        const h = function(e) { if (!confirmTitle) return; e.preventDefault(); e.stopPropagation(); answerTitleConfirm(pr[1]); };
+        const h = function(e) {
+          if (humanChecking) { e.preventDefault(); e.stopPropagation(); humanCheckInput(pr[0] === "btnA" ? "A" : "B"); return; }
+          if (!confirmTitle) return; e.preventDefault(); e.stopPropagation(); answerTitleConfirm(pr[1]);
+        };
         el.addEventListener("mousedown", h); el.addEventListener("touchstart", h, {passive: false});
       });
       const btnArea = document.getElementById("btnArea");
@@ -1491,11 +1494,94 @@
 
     let introPlayed = false;
 
+    // 🤖 人間チェック：30回プレイするごとに、ランダムな6個のキー（十字キー・A・B）を順番に押してもらう。
+    //    まちがえたらタイトルに戻る。放置や自動プレイ（押しっぱなし・同じ操作の繰り返し）対策
+    const HUMAN_CHECK_EVERY = 30;   // 何回プレイするごとにチェックするか
+    const HUMAN_CHECK_LEN = 6;      // 押す個数
+    let playsSinceCheck = 0, humanChecking = false, hcSeq = [], hcPos = 0, hcState = "";   // hcState: "" / "ok" / "ng"
+    try { playsSinceCheck = parseInt(window.localStorage.getItem("gcr1PlaysSinceCheck") || "0", 10) || 0; } catch (e) {}
+    function savePlaysSinceCheck() { try { window.localStorage.setItem("gcr1PlaysSinceCheck", String(playsSinceCheck)); } catch (e) {} }
+    function humanCheckDue() { return playsSinceCheck >= HUMAN_CHECK_EVERY; }
+    function beginHumanCheck() {
+      const syms = ["U", "D", "L", "R", "A", "B"];
+      const buf = new Uint32Array(HUMAN_CHECK_LEN);
+      try { window.crypto.getRandomValues(buf); } catch (e) { for (let i = 0; i < buf.length; i++) buf[i] = Math.floor(Math.random() * 4294967296); }
+      hcSeq = Array.prototype.map.call(buf, function(n) { return syms[n % syms.length]; });
+      hcPos = 0; hcState = ""; humanChecking = true;
+      isPaused = false; confirmTitle = false;
+      drawHumanCheck();
+    }
+    function drawHumanSym(sym, cx, cy, color) {
+      ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = 2;
+      if (sym === "A" || sym === "B") {
+        ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2); ctx.stroke();
+        ctx.font = "bold 13px 'Courier New'"; ctx.textAlign = "center"; ctx.fillText(sym, cx, cy + 5); ctx.textAlign = "left";
+        return;
+      }
+      const d = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] }[sym];
+      const dx = d[0], dy = d[1];
+      ctx.beginPath();
+      ctx.moveTo(cx + dx * 10, cy + dy * 10);
+      ctx.lineTo(cx - dx * 6 + dy * 9, cy - dy * 6 + dx * 9);
+      ctx.lineTo(cx - dx * 6 - dy * 9, cy - dy * 6 - dx * 9);
+      ctx.closePath(); ctx.fill();
+    }
+    function drawHumanCheck() {
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 240, 160);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fbbf24"; ctx.font = "bold 15px 'Courier New'"; ctx.fillText("HUMAN CHECK", 120, 28);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "bold 9px 'Courier New'"; ctx.fillText("PRESS IN THIS ORDER", 120, 44);
+      const w = 32, gap = 4, x0 = (240 - (HUMAN_CHECK_LEN * w + (HUMAN_CHECK_LEN - 1) * gap)) / 2, y0 = 58;
+      for (let i = 0; i < HUMAN_CHECK_LEN; i++) {
+        const x = x0 + i * (w + gap);
+        const done = i < hcPos, cur = (i === hcPos && hcState === "");
+        ctx.fillStyle = done ? "#065f46" : "#1e293b"; ctx.fillRect(x, y0, w, 36);
+        ctx.strokeStyle = cur ? "#fbbf24" : (done ? "#34d399" : "#475569"); ctx.lineWidth = cur ? 2 : 1; ctx.strokeRect(x, y0, w, 36);
+        drawHumanSym(hcSeq[i], x + w / 2, y0 + 18, done ? "#6ee7b7" : (cur ? "#fde68a" : "#e2e8f0"));
+      }
+      ctx.textAlign = "center";
+      if (hcState === "ng") { ctx.fillStyle = "#f87171"; ctx.font = "bold 14px 'Courier New'"; ctx.fillText("WRONG!", 120, 126); }
+      else if (hcState === "ok") { ctx.fillStyle = "#6ee7b7"; ctx.font = "bold 14px 'Courier New'"; ctx.fillText("OK!", 120, 126); }
+      else {
+        ctx.fillStyle = "#f87171"; ctx.font = "bold 8px 'Courier New'"; ctx.fillText("WRONG KEY = BACK TO TITLE", 120, 124);
+        ctx.fillStyle = "#94a3b8"; ctx.fillText("D-PAD / A / B  (KEYBOARD: ARROWS, Z=A, X=B)", 120, 140);
+      }
+      ctx.textAlign = "left";
+    }
+    function humanCheckInput(sym) {
+      if (!humanChecking || hcState !== "") return;
+      if (sym === hcSeq[hcPos]) {
+        hcPos++;
+        try { playSound('coin'); } catch (e) {}
+        if (hcPos >= HUMAN_CHECK_LEN) {
+          hcState = "ok"; drawHumanCheck();
+          setTimeout(function() {
+            if (!humanChecking) return;
+            humanChecking = false; hcState = ""; playsSinceCheck = 0; savePlaysSinceCheck();
+            startGame();
+          }, 450);
+          return;
+        }
+        drawHumanCheck();
+      } else {
+        hcState = "ng"; drawHumanCheck();
+        try { playSound('hit'); } catch (e) {}
+        setTimeout(function() { if (humanChecking) returnToTitle(); }, 800);   // まちがえたらタイトルへ
+      }
+    }
+    function keyToSym(code) {
+      return { ArrowUp: "U", ArrowDown: "D", ArrowLeft: "L", ArrowRight: "R", KeyA: "A", KeyZ: "A", KeyB: "B", KeyX: "B" }[code] || "";
+    }
+
     function startGame() { 
       const overlay = document.getElementById("setupOverlay");
       if (overlay) overlay.style.display = "none";
       const rewardOverlay = document.getElementById("rewardOverlay");
       if (rewardOverlay) rewardOverlay.style.display = "none";
+
+      if (humanChecking) return;   // 人間チェック中は、ゲームを始めない
+      if (humanCheckDue()) { beginHumanCheck(); return; }
+      playsSinceCheck++; savePlaysSinceCheck();
       
       if (gameMode === 'HELL' && gameOver) {
         startRevivalRitual();
@@ -1519,6 +1605,7 @@
     
     function returnToTitle() {
       confirmTitle = false;
+      humanChecking = false; hcState = "";
       bgmOff();   // タイトル画面に戻ったらBGMを止める
       try { loadTitleBoard(); } catch (e) {}
       const overlay = document.getElementById("setupOverlay");
@@ -1623,6 +1710,13 @@
     }
     
     function handleDpadClick(event) {
+      if (humanChecking) {   // 人間チェック中：押した位置から、上下左右のどれかを判定する
+        const pt = (event.touches && event.touches[0]) || event;
+        const r = document.getElementById("dpadControl").getBoundingClientRect();
+        const dx = pt.clientX - (r.left + r.width / 2), dy = pt.clientY - (r.top + r.height / 2);
+        humanCheckInput(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "L" : "R") : (dy < 0 ? "U" : "D"));
+        return;
+      }
       if (isReviving) return; 
       if (showLeaderboard) {
         changeLeaderboardPage(1); 
@@ -2270,6 +2364,12 @@
         return;
       }
       heldKeys[e.code] = true;
+      if (humanChecking) {   // 人間チェック中のキー入力
+        e.preventDefault();
+        const hs = keyToSym(e.code);
+        if (hs) humanCheckInput(hs);
+        return;
+      }
       if (isReviving) { 
         if (e.code === "Space" || e.code === "Enter") e.preventDefault();
         return;
