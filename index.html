@@ -1,16 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>GanjaCatRun</title>
-  <!-- 📱 iPhoneの「ホーム画面に追加」で使われる名前(titleより優先される) -->
+  <title>GanjaCatRun - Moved to GAME CAT</title>
   <meta name="apple-mobile-web-app-title" content="GanjaCatRun">
-  <!-- 📱 iPhoneの「ホーム画面に追加」で使われるアイコン -->
   <link rel="apple-touch-icon" href="icon.png">
-  <!-- 🌐 ブラウザのタブに表示されるアイコン -->
   <link rel="icon" type="image/png" href="icon.png">
-  <!-- 📱 Brave・Android Chrome等が参照するWebアプリマニフェスト -->
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +17,6 @@
       margin: 0; 
       padding: 0; 
       background-color: #0f172a;
-      
       font-family: 'Courier New', Courier, monospace; 
       display: flex; 
       justify-content: center; 
@@ -39,150 +34,26 @@
     .gameboy-body { width: 100%; height: 100%; background: #cfcfc4; border-radius: 10px 10px 40px 10px; box-shadow: inset -5px -5px 0px #999, inset 5px 5px 0px #fff, 0 20px 40px rgba(0,0,0,0.8); display: flex; flex-direction: column; align-items: center; padding: 25px 15px; box-sizing: border-box; position: relative; }
     
     .gb-screen-border { width: 92%; height: 230px; background: #777773; border-radius: 5px 5px 25px 5px; border: 3px solid #555; display: flex; justify-content: center; align-items: center; position: relative; margin-top: 10px; }
-    #gameCanvas { background: #8b956d; border: 4px solid #555; image-rendering: pixelated; }
     
     .gb-title { width: 92%; text-align: left; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 21px; font-weight: bold; color: #232323; margin-top: 10px; margin-bottom: 5px; padding-left: 6px; box-sizing: border-box; letter-spacing: -0.3px; }
 
-    .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.98); z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; text-align: center; border-radius: 10px 10px 40px 10px;}
-    
-    .input-wrapper { position: relative; width: 80%; margin-bottom: 8px; display: flex; align-items: center; }
-    .input-at { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #34d399; font-size: 16px; font-weight: bold; pointer-events: none; z-index: 10; }
-    input[type="text"] {
-      width: 100%; padding: 12px 35px; border-radius: 8px; border: 2px solid #10b981;
-      background: #0f172a; color: #fff; font-size: 16px; text-align: left; box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.25);
-      transition: box-shadow 0.2s, border-color 0.2s;
-    }
-    input[type="text"]:focus { outline: none; border-color: #34d399; box-shadow: 0 0 22px rgba(52, 211, 153, 0.45); }
-    .clear-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #ef4444; font-size: 20px; font-weight: bold; cursor: pointer; z-index: 10; }
-
-    .remember-wrapper { width: 80%; text-align: left; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; letter-spacing: 0.2px; color: #d1fae5; }
-    .remember-wrapper label { cursor: pointer; }
-    .remember-wrapper input[type="checkbox"] { accent-color: #34d399; }
-
-    .mode-buttons { display: flex; gap: 10px; width: 80%; flex-direction: column; }
-    .start-btn {
-      border: 2px solid transparent; padding: 14px 20px; font-size: 14px; cursor: pointer;
-      border-radius: 10px; width: 100%; touch-action: manipulation;
-      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: 0.4px;
-      background-color: #0f172a;
-      color: #ffffff;
-      transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
-    }
-    .start-btn:active { transform: translateY(2px) scale(0.99); filter: brightness(1.15); }
-
-    .normal-btn {
-      border-color: #3b82f6;
-      background: linear-gradient(135deg, rgba(59,130,246,0.22) 0%, #0f172a 70%);
-      box-shadow: 0 0 18px rgba(59, 130, 246, 0.35), inset 0 0 16px rgba(59, 130, 246, 0.08);
-      text-shadow: 0 0 10px rgba(96, 165, 250, 0.8);
-    }
-    .boost-btn {
-      border-color: #ef4444;
-      background: linear-gradient(135deg, rgba(239,68,68,0.22) 0%, #0f172a 70%);
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.35), inset 0 0 16px rgba(239, 68, 68, 0.08);
-      text-shadow: 0 0 10px rgba(248, 113, 113, 0.8);
-    }
-    .hell-btn {
-      border-color: #b91c1c;
-      background: linear-gradient(135deg, rgba(185,28,28,0.28) 0%, #0f172a 70%);
-      box-shadow: 0 0 18px rgba(185, 28, 28, 0.45), inset 0 0 16px rgba(185, 28, 28, 0.12);
-      text-shadow: 0 0 10px rgba(248, 113, 113, 0.8);
-    }
-
-    .wallet-top { position: absolute; top: 14px; right: 14px; z-index: 20; }
-    .wallet-top-btn { display: flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #6ee7b7, #34d399); color: #052e16; border: 2px solid #052e16; border-radius: 10px; padding: 8px 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.5px; cursor: pointer; touch-action: manipulation; box-shadow: 0 3px 0 #065f46, 0 0 14px rgba(52, 211, 153, 0.45); }
-    .wallet-top-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #065f46; }
-    .wallet-top-btn.on { background: #0f172a; color: #e2e8f0; border-color: #34d399; box-shadow: 0 0 12px rgba(52, 211, 153, 0.35); }
-    .wallet-top-btn.on::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #34d399; }
-    .wallet-top { left: 14px; right: 14px; display: flex; align-items: center; gap: 8px; }
-    .wallet-top .wallet-top-btn { flex: 0 0 118px; width: 118px; height: 40px; box-sizing: border-box; justify-content: center; font-size: 12px; padding: 0 6px; white-space: nowrap; }
-    .x-box { position: relative; flex: 1 1 auto; min-width: 0; }
-    .x-at { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; pointer-events: none; }
-    #xInput { width: 100%; height: 40px; box-sizing: border-box; padding: 0 26px 0 26px; border: 2px solid #475569; border-radius: 10px; background: #0f172a; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 16px; text-align: left; box-shadow: none; }
-    #xInput::placeholder { color: #64748b; font-weight: 700; }
-    #xInput:focus { outline: none; border-color: #e2e8f0; box-shadow: 0 0 12px rgba(226, 232, 240, 0.35); }
-    #xInput.on { border-color: #34d399; box-shadow: 0 0 12px rgba(52, 211, 153, 0.35); }
-    .x-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #ef4444; font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer; display: none; }
-    .wallet-modal { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 200; background: rgba(2, 6, 23, 0.82); display: flex; justify-content: center; align-items: center; border-radius: 10px 10px 40px 10px; }
-    .wallet-box { width: 78%; box-sizing: border-box; background: #0f172a; border: 2px solid #34d399; border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 0 24px rgba(52, 211, 153, 0.35); }
-    .wallet-box-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 1px; color: #6ee7b7; margin-bottom: 4px; }
-    .wallet-item { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 10px 12px; background: #1e293b; color: #ffffff; border: 1px solid #475569; border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; text-align: left; touch-action: manipulation; }
-    a.wallet-item { text-decoration: none; }
-    .wallet-item img { width: 26px; height: 26px; border-radius: 6px; flex-shrink: 0; }
-    .wallet-hint { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; line-height: 1.5; color: #94a3b8; margin-top: 8px; }
-    .wallet-addr { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 13px; color: #e2e8f0; margin: 8px 0; word-break: break-all; }
-    .wallet-close { margin-top: 12px; background: transparent; color: #94a3b8; border: 1px solid #475569; padding: 6px 16px; border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer; touch-action: manipulation; }
-    #setupOverlay { overflow-y: auto; justify-content: safe center; }
-    .lb-panel { width: 100%; }
-    .lb-tabs { display: flex; gap: 6px; margin-bottom: 6px; }
-    .lb-tab { flex: 1; background: #0f172a; color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 8px; padding: 7px 2px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 9px; letter-spacing: 0.3px; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
-    .lb-tab.on { color: #6ee7b7; border-color: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.35); }
-    .lb-rows { border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 8px; padding: 6px 10px 0; height: 83px; box-sizing: border-box; text-align: left; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #34d399 transparent; }
-    .lb-rows::-webkit-scrollbar { width: 4px; }
-    .lb-rows::-webkit-scrollbar-thumb { background: #34d399; border-radius: 2px; }
-    .lb-row.me, .lb-row.me .v { color: #6ee7b7; }
-    .lb-row { display: flex; justify-content: space-between; gap: 8px; font-family: 'Courier New', monospace; font-weight: 700; font-size: 11px; line-height: 15px; color: #fff; }
-    .lb-row .v { color: #ffd700; white-space: nowrap; }
-    .lb-empty { text-align: center; color: #94a3b8; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; padding-top: 28px; }
-    .dpad { position: absolute; left: 35px; bottom: 180px; width: 80px; height: 80px; cursor: pointer; z-index: 5; }
-    .dpad-axis { position: absolute; background: #2b2b2b; border-radius: 3px; box-shadow: 0 4px 0 #111; }
-    .dpad-h { top: 27px; left: 0; width: 80px; height: 26px; }
-    .dpad-v { top: 0; left: 27px; width: 26px; height: 80px; }
-    
-    /* 🎯 押し損ね防止用：A/Bボタン周辺の親タップエリア */
-    .gb-buttons-area { 
-      position: absolute; 
-      right: 15px; 
-      bottom: 155px; 
-      width: 140px; 
-      height: 120px; 
-      z-index: 5; 
-      cursor: pointer;
-    }
-    .gb-buttons { position: absolute; right: 20px; bottom: 40px; display: flex; gap: 15px; transform: rotate(-25deg); pointer-events: none; }
-    .gb-btn { width: 44px; height: 44px; background: #a32249; border-radius: 50%; box-shadow: 0 4px 0 #5c1126, inset -2px -2px 3px rgba(0,0,0,0.3); display: flex; justify-content: center; align-items: center; color: rgba(255,255,255,0.7); font-size: 14px; font-weight: bold; pointer-events: auto; }
-    .gb-btn:active, .gb-btn.active { transform: translateY(4px); box-shadow: 0 0px 0 #5c1126; }
-
-    .gb-menu { position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); display: flex; gap: 25px; z-index: 5; }
-    .gb-menu-btn { width: 45px; height: 10px; background: #7b7b77; border-radius: 5px; box-shadow: 0 2px 0 #444; position: relative; cursor: pointer; }
-    .gb-menu-label { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 9px; color: #555; font-weight: bold; font-family: 'Courier New', monospace; }
-
-    .gb-speaker { position: absolute; right: 30px; bottom: 45px; width: 50px; height: 45px; display: flex; gap: 6px; transform: rotate(-28deg); }
-    .gb-speaker-line { width: 4px; height: 100%; background: #9a9a91; border-radius: 2px; box-shadow: inset 1px 1px 0px rgba(0,0,0,0.2); }
-
-    .music-btn {
+    .overlay {
       position: absolute;
-      bottom: 25px;
-      left: 25px;
-      background: #0f172a;
-      color: #64748b;
-      border: 2px solid #334155;
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      z-index: 300;
-      box-shadow: none;
-      outline: none;
-      transition: color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.12s;
-    }
-    .music-btn.is-on {
-      color: #6ee7b7;
-      border-color: #34d399;
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.4), inset 0 0 10px rgba(52, 211, 153, 0.1);
-    }
-    .music-btn:active {
-      transform: translateY(1px) scale(0.98);
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.98);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      border-radius: 10px 10px 40px 10px;
+      padding: 20px 18px 54px;
+      box-sizing: border-box;
     }
 
-    #statusMessage { position: absolute; color: #333; font-size: 11px; bottom: 20px; font-weight: bold; width: 80%; text-align: center; z-index: 200; pointer-events: none;}
-
-    /* 🌿 タイトル文字：白→エメラルドグリーンのグラデーション + ネオン風の光彩 */
     .title-glow {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
@@ -193,2300 +64,275 @@
       -webkit-text-fill-color: transparent;
       text-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
     }
+
+    .moving-badge {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.25);
+    }
+
+    .moving-canvas-wrap {
+      width: 100%;
+      background: #091122;
+      border: 2px solid #334155;
+      border-radius: 12px;
+      padding: 6px;
+      box-sizing: border-box;
+      margin: 14px 0 18px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75), 0 0 18px rgba(52, 211, 153, 0.15);
+      position: relative;
+    }
+
+    #movingCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+      border-radius: 7px;
+      background: #8b956d;
+    }
+
+    .item-caption {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 10px;
+      font-weight: bold;
+      color: #94a3b8;
+      margin-top: 5px;
+      letter-spacing: 0.5px;
+      height: 14px;
+    }
+
+    .notice-box {
+      width: 94%;
+      margin-bottom: 20px;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .notice-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #f8fafc;
+      margin: 0 0 6px;
+      letter-spacing: 0.2px;
+    }
+
+    .notice-text.is-jp {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .notice-highlight {
+      color: #34d399;
+      text-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+    }
+
+    .notice-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    .move-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 88%;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 2px solid #34d399;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, #0f172a 75%);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.6px;
+      box-sizing: border-box;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 0 22px rgba(52, 211, 153, 0.45), inset 0 0 16px rgba(52, 211, 153, 0.15);
+      text-shadow: 0 0 10px rgba(110, 231, 183, 0.8);
+      transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+      animation: btnPulse 2.2s infinite ease-in-out;
+    }
+
+    .move-btn:hover {
+      filter: brightness(1.15);
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.65), inset 0 0 18px rgba(52, 211, 153, 0.22);
+    }
+
+    .move-btn:active {
+      transform: translateY(2px) scale(0.99);
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(52, 211, 153, 0.38), inset 0 0 14px rgba(52, 211, 153, 0.12); }
+      50% { box-shadow: 0 0 28px rgba(52, 211, 153, 0.68), inset 0 0 18px rgba(52, 211, 153, 0.24); }
+    }
+
+    .url-hint {
+      margin-top: 10px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 10px;
+      color: #64748b;
+      word-break: break-all;
+    }
+
+    /* 背景のGameBoy本体パーツ（雰囲気維持用） */
+    .dpad { position: absolute; left: 35px; bottom: 180px; width: 80px; height: 80px; z-index: 5; }
+    .dpad-axis { position: absolute; background: #2b2b2b; border-radius: 3px; box-shadow: 0 4px 0 #111; }
+    .dpad-h { top: 27px; left: 0; width: 80px; height: 26px; }
+    .dpad-v { top: 0; left: 27px; width: 26px; height: 80px; }
+    .gb-buttons { position: absolute; right: 35px; bottom: 195px; display: flex; gap: 15px; transform: rotate(-25deg); }
+    .gb-btn { width: 44px; height: 44px; background: #a32249; border-radius: 50%; box-shadow: 0 4px 0 #5c1126, inset -2px -2px 3px rgba(0,0,0,0.3); display: flex; justify-content: center; align-items: center; color: rgba(255,255,255,0.7); font-size: 14px; font-weight: bold; }
+    .gb-menu { position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); display: flex; gap: 25px; z-index: 5; }
+    .gb-menu-btn { width: 45px; height: 10px; background: #7b7b77; border-radius: 5px; box-shadow: 0 2px 0 #444; position: relative; }
+    .gb-menu-label { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 9px; color: #555; font-weight: bold; font-family: 'Courier New', monospace; }
+    .gb-speaker { position: absolute; right: 30px; bottom: 45px; width: 50px; height: 45px; display: flex; gap: 6px; transform: rotate(-28deg); }
+    .gb-speaker-line { width: 4px; height: 100%; background: #9a9a91; border-radius: 2px; box-shadow: inset 1px 1px 0px rgba(0,0,0,0.2); }
+
+    /* 左下：効果音トグルボタン */
+    .sound-btn {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      background: #0f172a;
+      color: #64748b;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      z-index: 300;
+      outline: none;
+      touch-action: manipulation;
+      transition: color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+    }
+    .sound-btn.is-on {
+      color: #6ee7b7;
+      border-color: #34d399;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.4), inset 0 0 10px rgba(52, 211, 153, 0.1);
+    }
+    .sound-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* 右下：EN / JP 言語切り替えボタン */
+    .lang-btn {
+      position: absolute;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #0f172a;
+      color: #94a3b8;
+      border: 2px solid #34d399;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      z-index: 300;
+      outline: none;
+      touch-action: manipulation;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.35), inset 0 0 10px rgba(52, 211, 153, 0.1);
+      transition: transform 0.12s, box-shadow 0.15s, filter 0.15s;
+    }
+    .lang-btn:hover {
+      filter: brightness(1.15);
+    }
+    .lang-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+    .lang-opt {
+      color: #64748b;
+      transition: color 0.15s, text-shadow 0.15s;
+    }
+    .lang-opt.active {
+      color: #6ee7b7;
+      text-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+    }
+    .lang-sep {
+      color: #475569;
+    }
   </style>
 </head>
 <body>
-<audio id="bgmMusic" loop preload="auto">
-  <source src="https://ganjaflare.github.io/GanjaCatRun-Web/iwashiro_tebasakioroshi.mp3" type="audio/mpeg">
-</audio>
-
   <div class="game-container">
     <div id="gameWrapper" class="game-wrapper">
       <div class="gameboy-body">
-        
-        <button id="btnMusicToggle" class="music-btn is-on">🎵 ON</button>
+        <button id="btnSoundToggle" class="sound-btn is-on" type="button">🔊 SFX ON</button>
+        <button id="btnLangToggle" class="lang-btn" type="button" aria-label="Switch Language">
+          <span id="langEn" class="lang-opt active">EN</span>
+          <span class="lang-sep">/</span>
+          <span id="langJp" class="lang-opt">JP</span>
+        </button>
 
-        <div class="gb-screen-border">
-          <canvas id="gameCanvas" width="240" height="160"></canvas>
-        </div>
-        
+        <div class="gb-screen-border"></div>
         <div class="gb-title">Ganja Cat Run</div>
-
-        <div id="statusMessage"></div>
-        
-        <div id="dpadControl" class="dpad">
-          <div class="dpad-axis dpad-h"></div>
-          <div class="dpad-axis dpad-v"></div>
-        </div>
-        
-        <!-- 🎯 タップ判定エリアを拡張したボタンエリア構造 -->
-        <div id="btnArea" class="gb-buttons-area">
-          <div class="gb-buttons">
-            <div id="btnB" class="gb-btn">B</div>
-            <div id="btnA" class="gb-btn">A</div>
-          </div>
-        </div>
-        
+        <div class="dpad"><div class="dpad-axis dpad-h"></div><div class="dpad-axis dpad-v"></div></div>
+        <div class="gb-buttons"><div class="gb-btn">B</div><div class="gb-btn">A</div></div>
         <div class="gb-menu">
-          <div id="btnSelect" class="gb-menu-btn"><span class="gb-menu-label">SELECT</span></div>
-          <div id="btnStart" class="gb-menu-btn"><span class="gb-menu-label">START</span></div>
+          <div class="gb-menu-btn"><span class="gb-menu-label">SELECT</span></div>
+          <div class="gb-menu-btn"><span class="gb-menu-label">START</span></div>
         </div>
-        
         <div class="gb-speaker">
-          <div class="gb-speaker-line"></div>
-          <div class="gb-speaker-line"></div>
-          <div class="gb-speaker-line"></div>
-          <div class="gb-speaker-line"></div>
+          <div class="gb-speaker-line"></div><div class="gb-speaker-line"></div>
+          <div class="gb-speaker-line"></div><div class="gb-speaker-line"></div>
         </div>
 
+        <!-- TOP画面（引越し案内のみ表示） -->
         <div id="setupOverlay" class="overlay">
-          <div class="wallet-top">
-          <div class="x-box">
-            <span class="x-at">@</span>
-            <input type="text" id="xInput" maxlength="15" placeholder="X ID" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-            <span id="xClear" class="x-clear" title="Clear ID">×</span>
-          </div>
-            <button id="btnWallet" class="wallet-top-btn" type="button">CONNECT</button>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:0;">
-            <h1 class="title-glow" style="font-size: 26px; margin-bottom: 5px; white-space: nowrap;">GANJA CAT RUN</h1>
-          </div>
-          <canvas id="titleWalkCanvas" width="200" height="50" style="image-rendering: pixelated; margin: 2px 0 4px;"></canvas>
-          <div class="mode-buttons">
-            <button id="btnNormal" class="start-btn normal-btn">NORMAL MODE (+1)</button>
-            <button id="btnBoost" class="start-btn boost-btn">BOOST MODE (+2)</button>
-            <button id="btnHell" class="start-btn hell-btn">HELL MODE (+10)</button>
-            <div class="lb-panel">
-              <div class="lb-tabs">
-                <button id="lbTabScore" class="lb-tab on" type="button">2WEEKS SCORE</button>
-                <button id="lbTabPlays" class="lb-tab" type="button">2WEEKS PLAYS</button>
-                <button id="lbTabLegend" class="lb-tab" type="button">LEGEND</button>
-              </div>
-              <div id="lbRows" class="lb-rows"></div>
-            </div>
-          </div>
-        </div>
+          <div id="movingBadge" class="moving-badge">MOVING NOTICE</div>
+          <h1 class="title-glow" style="font-size: 25px;">GANJA CAT RUN</h1>
 
-        <div id="walletModal" class="wallet-modal" style="display: none;">
-          <div class="wallet-box">
-            <div id="walletTitle" class="wallet-box-title">CONNECT WALLET</div>
-            <div id="walletList"></div>
-            <button id="walletClose" class="wallet-close" type="button">CLOSE</button>
+          <div class="moving-canvas-wrap">
+            <canvas id="movingCanvas" width="268" height="112"></canvas>
+            <div id="itemCaption" class="item-caption">MOVING: ...</div>
           </div>
-        </div>
 
-        <div id="switchModal" class="wallet-modal" style="display: none;">
-          <div class="wallet-box">
-            <div id="switchMsg" class="wallet-hint" style="font-size: 13px; color: #e2e8f0; margin: 0 0 8px; line-height: 1.6; white-space: pre-line;"></div>
-            <button id="switchYes" class="wallet-item" type="button" style="justify-content: center;">YES</button>
-            <button id="switchNo" class="wallet-close" type="button">NO</button>
+          <div class="notice-box">
+            <p id="noticeText" class="notice-text">
+              <span class="notice-highlight">GANJA CAT RUN</span> has moved to <span class="notice-highlight">GAME CAT</span>
+            </p>
+            <p id="noticeSub" class="notice-sub">Continue your adventure at our new home!</p>
           </div>
-        </div>
 
-        <div id="rewardOverlay" class="overlay" style="display: none;">
-          <h1 style="color:#ffd700; font-size: 24px; margin-bottom: 5px;">🎉 CLEAR!! 🎉</h1>
-          <p style="font-size: 11px; margin-bottom: 15px; color: #fff;">150点達成！報酬を獲得しました！</p>
-          
-          <div id="rewardWalletAddr" class="wallet-addr" style="width: 85%;"></div>
-          <div class="input-wrapper" id="rewardInputWrap" style="width: 85%; display: none;">
-            <input type="text" id="walletInput" placeholder="0x... (Wallet Address)" style="padding: 12px 15px; border: 2px solid #ffd700;">
-          </div>
-          
-          <div class="mode-buttons" style="width: 85%;">
-            <button id="btnClaim" class="start-btn" style="background: #ffd700; color: #000; box-shadow: 0 4px 0 #b8860b; font-weight: bold;">
-              CLAIM REWARD & SAVE
-            </button>
-          </div>
+          <a id="btnGoNewSite" class="move-btn" href="https://ganjaflare.github.io/Game-Cat/">
+            <span id="moveBtnLabel">GO TO GAME CAT</span>
+            <span>➔</span>
+          </a>
+          <div class="url-hint">https://ganjaflare.github.io/Game-Cat/</div>
         </div>
-
       </div>
     </div>
   </div>
 
   <script>
-    window.addEventListener('error', function(e) {
-      const msgDiv = document.getElementById('statusMessage');
-      if (msgDiv) {
-        msgDiv.innerText = 'Error: ' + e.message;
-        msgDiv.style.color = '#ff4444';
-      }
-    });
-    window.addEventListener('unhandledrejection', function(e) {
-      const msgDiv = document.getElementById('statusMessage');
-      if (msgDiv) {
-        msgDiv.innerText = 'Promise Err: ' + e.reason;
-        msgDiv.style.color = '#ff4444';
-      }
-    });
-
-    const canvas = document.getElementById("gameCanvas"); 
-    const ctx = canvas.getContext("2d");
-    let audioCtx = null;
-    let sessionToken = "";
-    let isClaiming = false;
-
-    // 🌐 ブラウザ → Cloudflare Worker(中継) → GAS、という経路で通信する
-    // (以前はJSONP方式でGASへ直接<script>タグ経由で呼んでいたが、
-    //  クロスオリジンの二段階リダイレクト(exec→echo)がモバイル回線等で不安定になる
-    //  問題が確認されたため、サーバー間fetch()で中継するこちらの方式に戻した)
-    const WORKER_API_URL = "https://ganjacatrun-proxy.ganjaflare.workers.dev";
-
-    // GASへ action 付きのリクエストを送り、JSON形式で結果を受け取る共通関数
-    function callGasApi(action, payload) {
-      var body = Object.assign({ action: action }, payload || {});
-
-      var controller = new AbortController();
-      // 🕐 20秒で諦めるタイムアウト(モバイル回線での遅延に余裕を持たせる)
-      var timeoutId = setTimeout(function() { controller.abort(); }, 20000);
-
-      return fetch(WORKER_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-        signal: controller.signal
-      }).then(function(response) {
-        clearTimeout(timeoutId);
-        if (!response.ok) {
-          throw new Error("通信に失敗しました (HTTP " + response.status + ")");
-        }
-        return response.json();
-      }).catch(function(error) {
-        clearTimeout(timeoutId);
-        if (error && error.name === "AbortError") {
-          throw new Error("通信がタイムアウトしました");
-        }
-        throw error;
-      });
-    }
-
-    let activePlayTime = 0;      // 累積アクティブプレイ時間（ミリ秒）
-    let lastFrameTimestamp = null;
-    let isPlaying=false, gameOver=false, score=0, hiScore=0, playerY=115, playerVelocityY=0, isJumping=false, obstacles=[], coins=[], gameSpeed=4.5, frameCount=0;
-    let isSaving = false;
-    let hellLives = 3;
-    let hitFlashFrames = 0;
-    let gameMode = 'NORMAL';
-    let coinValue = 1;
-    let currentLevel = 1;
-    let obstacleSpawnChance = 0.009;
-    // 🔥 ヘルモードの岩・カラスの数の調整
-    //   HELL_SPAWN_CHANCE：1フレームごとの出現確率（大きいほど次の障害物がすぐ出る）
-    //   HELL_GAP_FRAMES  ：前の障害物と最低これだけ（フレーム分）離す。小さいほど詰まって出る（前は画面から消えるまで次が出なかった）
-    const HELL_SPAWN_CHANCE = 0.1;
-    const HELL_GAP_FRAMES = 18;
-    const speedMap = [0, 3.5, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.5, 13.0, 14.0];
-    let isPaused = false;
-    let confirmTitle = false;   // 「タイトル画面に戻りますか？」の確認中
-    let pauseFrame = null;
-    let showLeaderboard = false;
-    let isLoadingLeaderboard = false;
-    let leaderboardCurrentPage = 0; 
-    let leaderboardData = [null, null, null];
-    let clouds = [];
-    let groundDots = [];
-    // 🌥️ ページを開いた瞬間に1回だけ生成しておく(演出中に雲が見えないと、
-    //    ゲーム開始時に「いきなり湧いて出る」ように見えてしまうため)
-    for (let i = 0; i < 4; i++) clouds.push({x: Math.random()*240, y: 15 + Math.random()*30, speed: 0.2 + Math.random()*0.4, width: 20 + Math.random()*20});
-    for (let i = 0; i < 30; i++) groundDots.push({x: Math.random()*240, y: 135 + Math.random()*20, width: 1 + Math.random()*3});
-    for(let i=0; i<4; i++) clouds.push({x: Math.random()*240, y: 15 + Math.random()*30, speed: 0.2 + Math.random()*0.4, width: 20 + Math.random()*20});
-    for(let i=0; i<30; i++) groundDots.push({x: Math.random()*240, y: 135 + Math.random()*20, width: 1 + Math.random()*3});
-    let particles = [];
-    let isExploding = false;
-
-    let isMusicOn = true;
-
-    let isReviving = false;
-    let revivalTimer = 0;
-    let revivalParticles = [];
-
-    let maxStamina = 4;        
-    let currentStamina = 4;    
-    let staminaRecoveryRate = 0.015; 
-
-    // 🚀 先行入力（ジャンプバッファ）管理用変数
-    let jumpBufferCounter = 0;
-    const JUMP_BUFFER_TIME = 10; // 先行入力を受け付けるフレーム数（約0.16秒）
-
-    // 🎵 BGM：<audio loop>だとループの継ぎ目に一瞬の空白が入るため、
-    //    Web Audio API(AudioBufferSourceNode)でループ再生する。うまく動かない環境では<audio>に自動で戻す
-    const BGM_VOLUME = 0.2;
-    let bgmBuffer = null;        // デコード済みの音声データ
-    let bgmLoadStarted = false;
-    let bgmSource = null;        // 再生中のAudioBufferSourceNode
-    let bgmGain = null;
-    let bgmLoopStart = 0;
-    let bgmLoopEnd = 0;
-    let bgmWanted = false;   // タイトル画面では false。ゲームを始めると true、タイトルに戻ると false
-    let leaving = false, unlockArmed = false;
-
-    function getBgmUrl() {
-      const el = document.getElementById("bgmMusic");
-      const src = el ? el.querySelector("source") : null;
-      return src ? src.src : "iwashiro_tebasakioroshi.mp3";
-    }
-
-    function ensureAudioCtx() {
-      if (!audioCtx) {
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            audioCtx = new AudioContextClass();
-            // 途中で音が止められたら（電話・他アプリなど）、次の操作で再開できるよう待ち受けを作り直す
-            audioCtx.onstatechange = function() {
-              if (audioCtx && audioCtx.state !== 'running' && !leaving && isMusicOn && bgmWanted && !document.hidden) armBgmUnlock();
-            };
-          }
-        } catch (e) {}
-      }
-      return audioCtx;
-    }
-
-    // 先頭・末尾の「ほぼ無音」の部分を検出して、その内側だけをループさせる
-    // (MP3は仕組み上、先頭と末尾に無音の余白が付くことがあり、それがループの継ぎ目の空白の正体)
-    function detectLoopRange(buffer) {
-      const threshold = 0.001;
-      const len = buffer.length;
-      let first = len, last = 0;
-      for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
-        const data = buffer.getChannelData(ch);
-        for (let i = 0; i < len; i++) {
-          if (Math.abs(data[i]) > threshold) { if (i < first) first = i; break; }
-        }
-        for (let i = len - 1; i >= 0; i--) {
-          if (Math.abs(data[i]) > threshold) { if (i > last) last = i; break; }
-        }
-      }
-      if (first >= last) { first = 0; last = len - 1; }
-      bgmLoopStart = first / buffer.sampleRate;
-      bgmLoopEnd = (last + 1) / buffer.sampleRate;
-    }
-
-    function loadBgmBuffer() {
-      if (bgmLoadStarted || !ensureAudioCtx()) return;
-      bgmLoadStarted = true;
-      fetch(getBgmUrl())
-        .then(function(r) { return r.arrayBuffer(); })
-        .then(function(ab) {
-          return new Promise(function(resolve, reject) {
-            audioCtx.decodeAudioData(ab, resolve, reject);   // 古いSafari向けにコールバック形式
-          });
-        })
-        .then(function(buffer) {
-          detectLoopRange(buffer);
-          bgmBuffer = buffer;
-          // 読み込み中に<audio>で鳴らし始めていた場合は、続きの位置からWeb Audio側に切り替える
-          if (isMusicOn) startBgm();
-        })
-        .catch(function(err) {
-          console.warn("[BGM] Web Audio読み込み失敗。<audio>で再生を続けます:", err);
-          bgmLoadStarted = false;
-        });
-    }
-
-    function startBgm() {
-      if (!isMusicOn || leaving || !bgmWanted) return;   // タイトル画面では鳴らさない
-      if (bgmSource) return;                             // すでに鳴っているなら何もしない
-      const el = document.getElementById("bgmMusic");
-      if (!ensureAudioCtx()) {
-        if (el) { el.volume = BGM_VOLUME; el.play().catch(function(){}); }
-        return;
-      }
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(function(){});
-
-      if (!bgmBuffer) {
-        // まだ読み込み中：とりあえず<audio>で鳴らして、準備ができたら切り替える
-        loadBgmBuffer();
-        if (el) { el.volume = BGM_VOLUME; el.play().catch(function(){}); }
-        return;
-      }
-
-      // 切り替え元の<audio>の再生位置を引き継ぐ
-      let offset = bgmLoopStart;
-      if (el && !el.paused) {
-        const loopLen = bgmLoopEnd - bgmLoopStart;
-        offset = bgmLoopStart + ((el.currentTime % bgmBuffer.duration) % loopLen);
-      }
-      if (el) el.pause();
-
-      stopBgmSource();
-      bgmGain = audioCtx.createGain();
-      bgmGain.gain.value = BGM_VOLUME;
-      bgmGain.connect(audioCtx.destination);
-      bgmSource = audioCtx.createBufferSource();
-      bgmSource.buffer = bgmBuffer;
-      bgmSource.loop = true;
-      bgmSource.loopStart = bgmLoopStart;
-      bgmSource.loopEnd = bgmLoopEnd;
-      bgmSource.connect(bgmGain);
-      bgmSource.start(0, offset);
-    }
-
-    function stopBgmSource() {
-      if (bgmSource) {
-        try { bgmSource.stop(); } catch (e) {}
-        try { bgmSource.disconnect(); } catch (e) {}
-        bgmSource = null;
-      }
-    }
-
-    function stopBgm() {
-      stopBgmSource();
-      const el = document.getElementById("bgmMusic");
-      if (el) el.pause();
-    }
-
-    // 🎵 BGMのオン／オフ：ゲームを始めた瞬間にオン、タイトル画面に戻るとオフ
-    function bgmOn() { bgmWanted = true; startBgm(); armBgmUnlock(); }
-    function bgmOff() { bgmWanted = false; stopBgm(); }
-    // iPhone対策：指を離した瞬間の操作の中で、1サンプルの無音を鳴らして音の許可を取る
-    function unlockAudio() {
-      const c = ensureAudioCtx();
-      if (!c) return;
-      if (c.state !== 'running') {
-        try { const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {}
-        c.resume().catch(function(){});
-      }
-    }
-    // スマホは「指を離した瞬間」の操作でしか音を許可しないため、BGMが実際に鳴るまで、毎回の操作で再開を試みる
-    function armBgmUnlock() {
-      if (unlockArmed || leaving) return;
-      unlockArmed = true;
-      const evs = ['touchend', 'pointerup', 'click', 'keydown'];
-      const h = function() {
-        if (leaving) return;
-        unlockAudio();
-        startBgm();
-        const c = audioCtx, el = document.getElementById("bgmMusic");
-        if (c && c.state === 'running' && (bgmSource || (el && !el.paused) || !isMusicOn || !bgmWanted)) {
-          evs.forEach(function(ev){ window.removeEventListener(ev, h, true); });
-          unlockArmed = false;
-        }
-      };
-      evs.forEach(function(ev){ window.addEventListener(ev, h, true); });
-    }
-    // ページを離れるとき：BGMを止めて、音の装置ごと閉じる（スマホの一時保存で鳴りっぱなしになるのを防ぐ）
-    function stopBgmAndClose() {
-      leaving = true;
-      stopBgm();
-      const c = audioCtx; audioCtx = null;
-      if (c) { try { c.onstatechange = null; const pr = c.close(); if (pr && pr.catch) pr.catch(function(){}); } catch (e) {} }
-    }
-    window.addEventListener('pagehide', function() { stopBgmAndClose(); });
-    window.addEventListener('pageshow', function(e) {
-      if (e.persisted) { leaving = false; unlockArmed = false; if (bgmWanted) { armBgmUnlock(); startBgm(); } }
-    });
-    document.addEventListener('visibilitychange', function() {
-      if (document.hidden) {
-        if (audioCtx && audioCtx.state === 'running') audioCtx.suspend().catch(function(){});
-      } else if (!leaving) {
-        if (audioCtx && audioCtx.state !== 'running') audioCtx.resume().catch(function(){});
-        if (bgmWanted) armBgmUnlock();
-      }
-    });
-
-    // ================= 👛 ウォレット接続（GCR2から移植。GCR1専用の保存キー gcr1Wallet を使う） =================
-    const FLARE_RPC = "https://flare-api.flare.network/ext/bc/C/rpc";
-    let walletAddress = "", ethProv = null, walletResolve = null, wcError = "";
-    const discovered = [];           // EIP-6963：端末にあるウォレットの一覧
-    window.addEventListener("eip6963:announceProvider", function(ev) {
-      const d = ev && ev.detail;
-      if (!d || !d.provider || !d.info) return;
-      if (!discovered.some(function(w) { return w.provider === d.provider; })) discovered.push({ name: d.info.name, icon: d.info.icon, rdns: d.info.rdns || "", provider: d.provider });
-    });
-    function discoverWallets() { try { window.dispatchEvent(new Event("eip6963:requestProvider")); } catch (e) {} }
-    discoverWallets();
-    function shortAddr(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : ""; }
-    // ランキングに記録する名前＝接続中のウォレットアドレス（小文字にそろえる）。未接続は Guest
-    // 💡 プレイの方法は「ウォレット接続」か「Xアカ入力」のどちらか一方。どちらも無ければゲスト（記録されない）
-    // X IDに使える文字：英数字・アンダースコアに加えて、日本語など各国の文字もOK（記号・空白・絵文字は除く）。15文字まで
-    function cleanX(v) { return Array.from(String(v || "").replace(/[^\p{L}\p{N}\p{M}_]/gu, "")).slice(0, 15).join(""); }
-    function xId() { const el = document.getElementById("xInput"); return el ? cleanX(el.value) : ""; }
-    function playMode() { return walletAddress ? "wallet" : (xId() ? "x" : "guest"); }
-    function playerIdentity() { const m = playMode(); return m === "wallet" ? walletAddress.toLowerCase() : (m === "x" ? "@" + xId() : "Guest"); }
-    function updateRewardUI() {   // クリア画面：ウォレット／Xアカ／ゲストで表示を切り替える
-      const a = document.getElementById("rewardWalletAddr"), b = document.getElementById("btnClaim"), w = document.getElementById("rewardInputWrap");
-      const m = playMode();
-      if (a) a.textContent = m === "wallet" ? walletAddress : (m === "x" ? "@" + xId() + "\nEnter the wallet address to receive your reward" : "No wallet connected.\nConnect a wallet to claim your reward.");
-      if (a) a.style.whiteSpace = "pre-line";
-      if (w) w.style.display = m === "x" ? "flex" : "none";
-      if (b) b.textContent = m === "guest" ? "CONNECT WALLET" : "CLAIM REWARD & SAVE";
-    }
-    function updateWalletUI() {   // ウォレット／Xアカ、どちらが変わった時でも、画面の表示をまとめて更新する
-      const b = document.getElementById("btnWallet");
-      if (b) { b.textContent = walletAddress ? shortAddr(walletAddress) : "CONNECT"; b.classList.toggle("on", !!walletAddress); }
-      const xi = document.getElementById("xInput"), xc = document.getElementById("xClear");
-      if (xi) xi.classList.toggle("on", !!xId() && !walletAddress);
-      if (xc) xc.style.display = (xi && xi.value) ? "block" : "none";
-      updateRewardUI();
-      try { renderTitleBoard(); } catch (e) {}   // 自分の行の色を更新
-    }
-    function clearXId() {   // ウォレットを選んだら、Xアカ入力は消す（どちらか一方だけ）
-      const xi = document.getElementById("xInput"); if (xi) xi.value = "";
-      lsDel("ganjaCatRunId");
-    }
-    function disconnectWallet() {
-      if (ethProv && ethProv.isWalletConnect) { try { ethProv.disconnect(); } catch (e) {} }
-      walletAddress = ""; ethProv = null; lsDel("gcr1Wallet"); lsSet("gcr1WalletOff", "1"); updateWalletUI();
-    }
-    // 🔀 切り替えの確認メッセージ
-    let switchYesCb = null;
-    function askSwitch(msg, onYes) {
-      const m = document.getElementById("switchModal"), t = document.getElementById("switchMsg");
-      if (!m || !t) { onYes(); return; }
-      t.textContent = msg; switchYesCb = onYes; m.style.display = "flex";
-    }
-    (function() {
-      const y = document.getElementById("switchYes"), n = document.getElementById("switchNo"), m = document.getElementById("switchModal");
-      if (y) y.addEventListener("click", function() { if (m) m.style.display = "none"; const cb = switchYesCb; switchYesCb = null; if (cb) cb(); });
-      if (n) n.addEventListener("click", function() { if (m) m.style.display = "none"; switchYesCb = null; });
-    })();
-    function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-    function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
-    function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
-    function saveWalletChoice(provider) {   // 選んだウォレットを覚える
-      if (provider && provider.isWalletConnect) { lsSet("gcr1Wallet", JSON.stringify({ wc: true })); lsDel("gcr1WalletOff"); return; }
-      let rdns = "", name = "";
-      discovered.forEach(function(w) { if (w.provider === provider) { rdns = w.rdns || ""; name = w.name || ""; } });
-      lsSet("gcr1Wallet", JSON.stringify({ rdns: rdns, name: name, injected: !rdns }));
-      lsDel("gcr1WalletOff");
-    }
-    function hookProvider(p) {
-      if (!p || !p.on || p.__gcHooked) return;
-      p.__gcHooked = true;
-      if (p.isWalletConnect) p.on("disconnect", function() { walletAddress = ""; ethProv = null; updateWalletUI(); });
-      p.on("accountsChanged", function(a) { walletAddress = (a && a[0]) || ""; if (!walletAddress) ethProv = null; else clearXId(); updateWalletUI(); });
-    }
-    function closeWalletModal(connected) {
-      const m = document.getElementById("walletModal");
-      if (m) m.style.display = "none";
-      if (walletResolve) { const r = walletResolve; walletResolve = null; r(!!connected); }
-    }
-    function renderWalletModal() {
-      const list = document.getElementById("walletList"), title = document.getElementById("walletTitle");
-      if (!list || !title) return;
-      list.textContent = "";
-      const add = function(tag, cls, text) { const el = document.createElement(tag); el.className = cls; el.textContent = text; list.appendChild(el); return el; };
-      if (walletAddress) {
-        title.textContent = "WALLET";
-        add("div", "wallet-addr", walletAddress);
-        add("button", "wallet-item", "Disconnect").addEventListener("click", function() { disconnectWallet(); closeWalletModal(false); });
-        return;
-      }
-      title.textContent = "CONNECT WALLET";
-      const wallets = discovered.slice();
-      if (window.ethereum && !wallets.some(function(w) { return w.provider === window.ethereum; })) wallets.push({ name: "Browser Wallet", icon: "", provider: window.ethereum });
-      if (!wallets.length) add("div", "wallet-hint", "No wallet found in this browser. Choose WalletConnect below (Bifrost, MetaMask, etc.), or open this page in your wallet app's browser.");
-      wallets.forEach(function(w) {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "wallet-item";
-        if (w.icon) { const im = document.createElement("img"); im.src = w.icon; im.alt = ""; b.appendChild(im); }
-        const sp = document.createElement("span"); sp.textContent = w.name; b.appendChild(sp);
-        b.addEventListener("click", function() { connectWith(w.provider); });
-        list.appendChild(b);
-      });
-      const wc = add("button", "wallet-item", "WalletConnect (Bifrost, MetaMask...)");
-      wc.addEventListener("click", function() { connectWithWC(); });
-      if (!wallets.length && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "")) {
-        const a = add("a", "wallet-item", "Open in MetaMask app");
-        a.href = "https://metamask.app.link/dapp/" + location.host + location.pathname + location.search;
-      }
-      if (wcError) add("div", "wallet-hint", wcError);
-    }
-    function openWalletModal() {
-      discoverWallets();
-      renderWalletModal();
-      const m = document.getElementById("walletModal");
-      if (m) m.style.display = "flex";
-    }
-    function connectWallet() { return new Promise(function(resolve) { walletResolve = resolve; openWalletModal(); }); }
-    // 🔗 WalletConnect（スマホの普通のブラウザから、Bifrost等のウォレットアプリで接続する）
-    const WC_PROJECT_ID = "824989a895bef4378cf37b0518a22e88";   // Reown Project ID（公開されても問題ないID。許可ドメインで保護）
-    const WC_MODULE_URL = "https://esm.sh/@walletconnect/ethereum-provider@2.26.0";
-    let wcPromise = null;
-    function getWcProvider() {   // 押されたときだけ読み込む（ふだんのページ表示は重くしない）
-      if (wcPromise) return wcPromise;
-      wcPromise = (async function() {
-        const mod = await import(WC_MODULE_URL);
-        const EP = mod.EthereumProvider || (mod.default && (mod.default.EthereumProvider || mod.default));
-        return await EP.init({
-          projectId: WC_PROJECT_ID,
-          optionalChains: [14],
-          rpcMap: { 14: FLARE_RPC },
-          showQrModal: true,
-          metadata: { name: "Ganja Cat Run", description: "GanjaFlare GAME CAT", url: location.origin, icons: [] }
-        });
-      })().catch(function(e) { wcPromise = null; throw e; });
-      return wcPromise;
-    }
-    async function connectWithWC() {
-      wcError = "";
-      try {
-        const p = await getWcProvider();
-        if (!p.session) await p.connect();
-        const a = p.accounts && p.accounts[0];
-        if (!a) throw new Error("no account");
-        ethProv = p; walletAddress = a;
-        clearXId(); hookProvider(p); updateWalletUI();
-        saveWalletChoice(p);
-        closeWalletModal(true);
-      } catch (e) {
-        ethProv = null; walletAddress = ""; updateWalletUI();
-        wcError = "WalletConnect failed or was cancelled. Please try again.";
-        renderWalletModal();
-      }
-    }
-    async function connectWith(provider) {
-      wcError = "";
-      try {
-        const acc = await provider.request({ method: "eth_requestAccounts" });
-        if (!acc || !acc[0]) throw new Error("no account");
-        ethProv = provider; walletAddress = acc[0];
-        clearXId(); hookProvider(provider); updateWalletUI();
-        saveWalletChoice(provider);
-        closeWalletModal(true);
-      } catch (e) {
-        ethProv = null; walletAddress = ""; updateWalletUI();
-        wcError = "Wallet connection was cancelled.";
-        renderWalletModal();
-      }
-    }
-    (function() {
-      const b = document.getElementById("btnWallet"), c = document.getElementById("walletClose");
-      if (b) b.addEventListener("click", function() {
-        if (!walletAddress && xId()) {
-          askSwitch("Clear your X ID and play with a wallet?", function() { openWalletModal(); });
-        } else { openWalletModal(); }
-      });
-      if (c) c.addEventListener("click", function() { closeWalletModal(!!walletAddress); });
-      updateWalletUI();
-    })();
-    // 🐦 Xアカ入力（以前の方式を復活）。保存キーは以前と同じ ganjaCatRunId なので、前に記憶したIDもそのまま戻る
-    (function() {
-      const xi = document.getElementById("xInput"), xc = document.getElementById("xClear");
-      const saved = lsGet("ganjaCatRunId");
-      if (xi && saved) xi.value = cleanX(saved);
-      const persist = function() {   // 入力したIDは、いつも自動で記憶する
-        const v = xId();
-        if (v) lsSet("ganjaCatRunId", v); else lsDel("ganjaCatRunId");
-      };
-      if (xi) {
-        // 日本語入力（変換中）は、確定するまで文字をいじらない
-        let composing = false;
-        const onXInput = function() {
-          const c = cleanX(xi.value);
-          if (c !== xi.value) xi.value = c;
-          persist(); updateWalletUI();
-        };
-        xi.addEventListener("compositionstart", function() { composing = true; });
-        xi.addEventListener("compositionend", function() { composing = false; onXInput(); });
-        xi.addEventListener("input", function(e) { if (composing || e.isComposing) return; onXInput(); });
-        // ウォレット接続中にXアカ欄を選んだら、確認してからウォレットを切断する
-        xi.addEventListener("focus", function() {
-          if (!walletAddress) return;
-          xi.blur();
-          askSwitch("Disconnect your wallet and play with an X ID?", function() { disconnectWallet(); xi.focus(); });
-        });
-      }
-      if (xc) xc.addEventListener("click", function() { if (xi) xi.value = ""; lsDel("ganjaCatRunId"); updateWalletUI(); });
-      updateWalletUI();
-    })();
-    // 🔁 以前つないだウォレットを、確認なしで自動的に再接続する（選んだウォレットも覚えている）
-    function pickSavedProvider() {
-      discoverWallets();
-      let saved = null;
-      try { saved = JSON.parse(lsGet("gcr1Wallet") || "null"); } catch (e) {}
-      if (saved) {
-        const m = discovered.filter(function(w) { return saved.rdns ? w.rdns === saved.rdns : (saved.name && w.name === saved.name); })[0];
-        if (m) return m.provider;
-        if (saved.injected && window.ethereum) return window.ethereum;
-        return null;
-      }
-      if (!lsGet("gcr1WalletOff") && window.ethereum) return window.ethereum;   // ウォレットアプリ内ブラウザ
-      return null;
-    }
-    async function tryRestoreWallet() {
-      if (walletAddress) return true;
-      if (xId()) return false;   // Xアカでプレイ中は、ウォレットを自動で戻さない
-      let sv = null;
-      try { sv = JSON.parse(lsGet("gcr1Wallet") || "null"); } catch (e) {}
-      if (sv && sv.wc) {   // WalletConnectで接続していた場合：保存されたセッションから戻す
-        try {
-          const w = await getWcProvider();
-          if (!walletAddress && w.session && w.accounts && w.accounts[0]) { ethProv = w; walletAddress = w.accounts[0]; hookProvider(w); updateWalletUI(); return true; }
-        } catch (e) {}
-        return false;
-      }
-      const p = pickSavedProvider();
-      if (!p || !p.request) return false;
-      try {
-        const a = await p.request({ method: "eth_accounts" });
-        if (a && a[0] && !walletAddress) { ethProv = p; walletAddress = a[0]; hookProvider(p); updateWalletUI(); saveWalletChoice(p); return true; }
-      } catch (e) {}
-      return false;
-    }
-    [0, 400, 1200, 2500, 4500].forEach(function(ms) { setTimeout(function() { tryRestoreWallet(); }, ms); });   // ウォレットの検出が遅れる場合に備え、数回試す
-
-    // 🏆 タイトル画面のボード：2WEEKS SCORE／2WEEKS PLAYS／LEGEND（上位10名。5行表示で、残りはスクロール）
-    let lbTab = "score";
-    const lbData = { score: null, plays: null, legend: null };
-    // 名前の表示：ウォレットは 0x1234…abcd に短縮、Xアカは必ず @ を付ける（ウォレットとXアカが混ざっても見分けがつく）
-    function lbName(t) {
-      const s = String(t).trim();
-      if (/0x[0-9a-fA-F]{40}/.test(s)) return s.replace(/0x[0-9a-fA-F]{40}/g, function(a) { return a.slice(0, 6) + "\u2026" + a.slice(-4); });
-      // 「ID名だけ」のときだけ @ を補う（"1st ..." などの順位ラベル付きや、すでに @ があるものはそのまま）
-      return /^[\p{L}\p{N}\p{M}_]{1,15}$/u.test(s) && !/^guest$/i.test(s) && !/^\d+(st|nd|rd|th)$/i.test(s) ? "@" + s : s;
-    }
-    // 自分の行を見つける用：順位ラベルを外して比べる
-    function lbNorm(t) {
-      const s = String(t).trim(), a = s.match(/0x[0-9a-fA-F]{40}/);
-      if (a) return a[0].toLowerCase();
-      return "@" + s.replace(/^\d+(st|nd|rd|th)\b[\s:.\-]*/i, "").replace(/^@/, "").toLowerCase();
-    }
-    function renderTitleBoard() {
-      const box = document.getElementById("lbRows"); if (!box) return;
-      const keepScroll = box.scrollTop;
-      const me = playMode() === "guest" ? "" : playerIdentity().toLowerCase();
-      box.textContent = "";
-      [["lbTabScore", "score"], ["lbTabPlays", "plays"], ["lbTabLegend", "legend"]].forEach(function(pr) {
-        const t = document.getElementById(pr[0]); if (t) t.classList.toggle("on", lbTab === pr[1]);
-      });
-      // 👤 ゲスト（Guest）はランキングに載せない（過去の記録が残っていても表示しない）
-      const d = lbData[lbTab] ? lbData[lbTab].filter(function(r) { return !/^guest$/i.test(String(r[0]).trim().replace(/^\d+(st|nd|rd|th)\b[\s:.\-]*/i, "").replace(/^@/, "")); }) : lbData[lbTab];
-      if (!d || !d.length) { const e = document.createElement("div"); e.className = "lb-empty"; e.textContent = d ? "No data yet" : "Loading..."; box.appendChild(e); return; }
-      d.slice(0, 10).forEach(function(r) {
-        const row = document.createElement("div"); row.className = "lb-row" + (me && lbNorm(r[0]) === me ? " me" : "");
-        const l = document.createElement("span"); l.textContent = lbName(r[0]);
-        const v = document.createElement("span"); v.className = "v"; v.textContent = r[1] + (r[2] ? " (" + r[2] + ")" : "");
-        row.appendChild(l); row.appendChild(v); box.appendChild(row);
-      });
-      box.scrollTop = keepScroll;
-    }
-    function loadTitleBoard() {
-      lbData.score = null; lbData.plays = null; lbData.legend = null; renderTitleBoard();
-      callGasApi("getWinnerData").then(function(res) { lbData.score = (res && res.data) || []; renderTitleBoard(); }).catch(function() { lbData.score = []; renderTitleBoard(); });
-      callGasApi("getPlayCountData").then(function(res) { lbData.plays = (res && res.data) || []; renderTitleBoard(); }).catch(function() { lbData.plays = []; renderTitleBoard(); });
-      callGasApi("getLegendData").then(function(res) { lbData.legend = (res && res.data) || []; renderTitleBoard(); }).catch(function() { lbData.legend = []; renderTitleBoard(); });
-    }
-
-    function initializeEvents() {
-      loadBgmBuffer();   // BGMを先読みしておく(再生はボタンを押した時だけ)
-      // 🔥 ページを開いた瞬間に、GASを軽く1回呼んで「起こして」おく
-      //    (GASはしばらく使われないと次のリクエストが遅くなることがあるため、
-      //     実際にプレイが始まる前の、ユーザー名入力中などの時間で先に温めておく)
-      callGasApi("startSession").catch(function() {
-        // 結果は使わない(実際のプレイ開始時に、resetGame()側で改めて取得し直すため)
-      });
-
-      loadTitleBoard();   // タイトル画面のボードを読み込む
-
-      resizeGame();
-
-      function attachStartBtn(btnId, modeStr) {
-        const btn = document.getElementById(btnId);
-        if(!btn) return;
-        const press = function(e) {
-          e.preventDefault();
-          unlockAudio();   // 音の許可は「指を離した瞬間」の操作の中で取る（iPhone対策）
-          initAudioAndStart(modeStr);
-        };
-        btn.addEventListener("click", press);
-        btn.addEventListener("touchend", press, {passive: false});
-      }
-
-      attachStartBtn("btnNormal", "NORMAL");
-      attachStartBtn("btnBoost", "BOOST");
-      attachStartBtn("btnHell", "HELL");
-
-      // タイトル画面のボードのタブ切り替え
-      [["lbTabScore", "score"], ["lbTabPlays", "plays"], ["lbTabLegend", "legend"]].forEach(function(pr) {
-        const el = document.getElementById(pr[0]);
-        if (el) el.addEventListener("click", function() { lbTab = pr[1]; renderTitleBoard(); const bx = document.getElementById("lbRows"); if (bx) bx.scrollTop = 0; });
-      });
-
-      const dpad = document.getElementById("dpadControl");
-      if (dpad) {
-        dpad.addEventListener("mousedown", handleDpadClick);
-        dpad.addEventListener("touchstart", function(e){ e.preventDefault(); handleDpadClick(e); }, {passive: false});
-      }
-
-      // 🎯 ボタン周りの判定エリアのイベント登録（A/Bどこを押してもジャンプ）
-      // 確認中は、AボタンがYES、BボタンがNO（確認中でなければ、これまでどおりジャンプ）
-      [["btnA", true], ["btnB", false]].forEach(function(pr) {
-        const el = document.getElementById(pr[0]);
-        if (!el) return;
-        const h = function(e) {
-          if (humanChecking) { e.preventDefault(); e.stopPropagation(); humanCheckInput(pr[0] === "btnA" ? "A" : "B"); return; }
-          if (!confirmTitle) return; e.preventDefault(); e.stopPropagation(); answerTitleConfirm(pr[1]);
-        };
-        el.addEventListener("mousedown", h); el.addEventListener("touchstart", h, {passive: false});
-      });
-      const btnArea = document.getElementById("btnArea");
-      if (btnArea) {
-        btnArea.addEventListener("mousedown", function(e) {
-          e.preventDefault();
-          triggerJump();
-        });
-        btnArea.addEventListener("touchstart", function(e) {
-          e.preventDefault();
-          triggerJump();
-        }, {passive: false});
-      }
-
-      const selectBtn = document.getElementById("btnSelect");
-      if (selectBtn) { selectBtn.addEventListener("click", showLeaderboardScreen); selectBtn.addEventListener("touchstart", function(e){ e.preventDefault(); showLeaderboardScreen(); }, {passive: false}); }
-
-      const startBtn = document.getElementById("btnStart");
-      if (startBtn) { startBtn.addEventListener("click", togglePause); startBtn.addEventListener("touchstart", function(e){ e.preventDefault(); togglePause(); }, {passive: false}); }
-
-      const btnMusicToggle = document.getElementById("btnMusicToggle");
-      if (btnMusicToggle) {
-        btnMusicToggle.addEventListener("click", function(e) {
-          isMusicOn = !isMusicOn;
-          this.innerText = isMusicOn ? "🎵 ON" : "🎵 OFF";
-          this.classList.toggle("is-on", isMusicOn);
-          
-          if (isMusicOn) {
-            startBgm();
-          } else {
-            stopBgm();
-          }
-          this.blur();
-        });
-      }
-
-      const btnClaim = document.getElementById("btnClaim");
-      if (btnClaim) {
-        const claimHandler = function(e) {
-          e.preventDefault();
-          if (isClaiming) return; 
-          
-          // ゲスト（ウォレットもXアカも無し）なら、まずウォレットを接続してもらう（接続後にもう一度ボタンを押す）
-          const mode = playMode();
-          if (mode === "guest") {
-            connectWallet().then(function() { updateRewardUI(); });
-            return;
-          }
-          // ウォレットでプレイ中＝接続中のアドレスへ／Xアカでプレイ中＝入力されたアドレスへ
-          let claimAddress, claimId;
-          if (mode === "wallet") {
-            claimAddress = walletAddress; claimId = walletAddress.toLowerCase();
-          } else {
-            const wi = document.getElementById("walletInput");
-            claimAddress = wi ? wi.value.trim() : ""; claimId = "@" + xId();
-          }
-          if (!claimAddress.startsWith("0x") || claimAddress.length !== 42) {
-            alert(mode === "wallet" ? "Invalid wallet address. Please reconnect your wallet." : "Please enter a valid wallet address (0x + 42 characters).");
-            return;
-          }
-          
-          isClaiming = true;
-          document.getElementById("rewardOverlay").style.display = "none";
-          
-          ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.fillRect(0,0,240,160);
-          ctx.textAlign = "center";
-          ctx.fillStyle = "#FFD700"; ctx.font = "bold 18px 'Courier New'";
-          ctx.fillText("GAME CLEAR!!", 120, 60);
-          ctx.font = "bold 11px 'Courier New'";
-          ctx.fillText(`YOU SCORED ${score} POINTS`, 120, 82);
-          captureSavingArea();
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText("SENDING CLAIM SIGNAL...", 108, 122);
-          ctx.textAlign = "left";
-          
-          isSaving = true;
-          startSavingAnimation();
-          sendScoreToGAS(claimId, score, gameMode, claimAddress, activePlayTime);   // 名前欄＝ウォレット（小文字アドレス）かXアカ（@付き）
-        };
-        btnClaim.addEventListener("click", claimHandler);
-      }
-    }
-
-    if (document.getElementById("btnNormal")) {
-      initializeEvents();
-    } else {
-      window.addEventListener('DOMContentLoaded', initializeEvents);
-      window.addEventListener('load', initializeEvents);
-    }
-
-    function initAudioAndStart(mode) { 
-      gameMode = mode;
-      if (mode === 'BOOST') { 
-        coinValue = 2; 
-        obstacleSpawnChance = 0.008;
-      }
-      else if (mode === 'HELL') { 
-        coinValue =  10; 
-        obstacleSpawnChance = HELL_SPAWN_CHANCE;
-      }
-      else { 
-        coinValue = 1; 
-        obstacleSpawnChance = 0.007;
-      }
-      
-      bgmOn();   // ゲームをスタートした瞬間にBGMを鳴らす
-
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass && !audioCtx) {
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          let promise = audioCtx.resume();
-          if (promise !== undefined) {
-            promise.catch(function(err) { console.warn("Audio resume error:", err); });
-          }
-        }
-      } catch (e) {
-        console.warn("AudioContext setup failed or blocked.");
-      }
-      
-      startGame(); 
-    }
-
-    function playSound(type) {
-      if (!audioCtx) {
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) audioCtx = new AudioContextClass();
-        } catch(e) {}
-      }
-      if (!audioCtx) return;
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(function(){});
-      }
-
-      try {
-        const osc = audioCtx.createOscillator(); 
-        const gain = audioCtx.createGain();
-        osc.connect(gain); 
-        gain.connect(audioCtx.destination);
-        
-        if (type === 'jump') { 
-          osc.type = 'square'; osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1); 
-          gain.gain.setValueAtTime(0.15, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.1);
-        }
-        else if (type === 'coin') { 
-          osc.type = 'triangle'; osc.frequency.setValueAtTime(900, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(1800, audioCtx.currentTime + 0.1); 
-          gain.gain.setValueAtTime(0.2, audioCtx.currentTime); osc.start(); osc.stop(audioCtx.currentTime + 0.1);
-        }
-        else if (type === 'hit') { 
-          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(100, audioCtx.currentTime); 
-          gain.gain.setValueAtTime(0.3, audioCtx.currentTime); osc.start();
-          osc.stop(audioCtx.currentTime + 0.4); 
-        }
-        else if (type === 'deflect') {
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(150, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.15);
-          gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.2);
-        }
-        else if (type === 'explosion') {
-          osc.type = 'sawtooth'; 
-          osc.frequency.setValueAtTime(150, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(10, audioCtx.currentTime + 0.8);
-          
-          const osc2 = audioCtx.createOscillator();
-          osc2.type = 'square';
-          osc2.frequency.setValueAtTime(50, audioCtx.currentTime);
-          osc2.frequency.exponentialRampToValueAtTime(5, audioCtx.currentTime + 0.8);
-          osc2.connect(gain);
-          osc2.start(); osc2.stop(audioCtx.currentTime + 0.8);
-
-          gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.8);
-        }
-        else if (type === 'thunder') {
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(850, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(30, audioCtx.currentTime + 0.4);
-          gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.4);
-        }
-        else if (type === 'gather') { 
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(55, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(10, audioCtx.currentTime + 0.12);
-          gain.gain.setValueAtTime(0.6, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.12);
-        }
-        else if (type === 'glow') { 
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(45, audioCtx.currentTime);
-          osc.frequency.linearRampToValueAtTime(65, audioCtx.currentTime + 0.9);
-          osc.frequency.exponentialRampToValueAtTime(1100, audioCtx.currentTime + 1.5);
-          
-          const mod = audioCtx.createOscillator();
-          mod.type = 'triangle';
-          mod.frequency.setValueAtTime(50, audioCtx.currentTime);
-          mod.frequency.linearRampToValueAtTime(5, audioCtx.currentTime + 1.5);
-          mod.connect(gain);
-          
-          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-          gain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + 0.9);
-          gain.gain.exponentialRampToValueAtTime(0.4, audioCtx.currentTime + 1.4);
-          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
-          
-          osc.start(); osc.stop(audioCtx.currentTime + 1.5);
-          mod.start(); mod.stop(audioCtx.currentTime + 1.5);
-        }
-        else if (type === 'form') { 
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(35, audioCtx.currentTime);
-          osc.frequency.linearRampToValueAtTime(30, audioCtx.currentTime + 1.0);
-          
-          const osc2 = audioCtx.createOscillator();
-          osc2.type = 'square';
-          osc2.frequency.setValueAtTime(32, audioCtx.currentTime);
-          osc2.frequency.linearRampToValueAtTime(27, audioCtx.currentTime + 1.0);
-          osc2.connect(gain);
-          
-          gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-          gain.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.8);
-          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.0);
-          
-          osc.start(); osc.stop(audioCtx.currentTime + 1.0);
-          osc2.start(); osc2.stop(audioCtx.currentTime + 1.0);
-        }
-        else if (type === 'teleport') {
-          // 🌀 ビーム降下音：低い音から一気に駆け上がる「シュー」
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(120, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(1600, audioCtx.currentTime + 0.32);
-          gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.34);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.34);
-
-          // 着地の「ボン」という短いチャイム音
-          const osc2 = audioCtx.createOscillator();
-          const gain2 = audioCtx.createGain();
-          osc2.connect(gain2); gain2.connect(audioCtx.destination);
-          osc2.type = 'triangle';
-          osc2.frequency.setValueAtTime(900, audioCtx.currentTime + 0.3);
-          osc2.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.5);
-          gain2.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-          gain2.gain.setValueAtTime(0.3, audioCtx.currentTime + 0.3);
-          gain2.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.55);
-          osc2.start(audioCtx.currentTime + 0.3); osc2.stop(audioCtx.currentTime + 0.55);
-        }
-      } catch (e) {
-      }
-    }
-
-    function drawGanjaCat(x, y, state, frame) {
-      if (isExploding) return; 
-      
-      const isHell = (gameMode === 'HELL');
-      const isBoost = (gameMode === 'BOOST');
-
-      const bodyColor = isHell ? "#1a1a1a" : "#87CEEB"; 
-      const stripeColor = isHell ? "#333333" : "#4169E1";  
-      const eyeColor = isHell ? "#ff0000" : "#ffffff";
-      const subEyeColor = isHell ? "#990000" : "#00FFFF";
-
-      const hx = isBoost ? x + 5 : x + 16;
-      const hy = isBoost ? y - 14 : y - 10;
-
-      if (isBoost) {
-        ctx.fillStyle = bodyColor; ctx.fillRect(x + 7, y - 2, 10, 16);
-        ctx.fillStyle = stripeColor; ctx.fillRect(x + 7, y + 2, 10, 3); ctx.fillRect(x + 7, y + 9, 10, 3);
-      } else {
-        ctx.fillStyle = bodyColor; ctx.fillRect(x, y, 22, 14); 
-        ctx.fillStyle = stripeColor; ctx.fillRect(x + 4, y, 3, 14); ctx.fillRect(x + 11, y, 3, 14);
-      }
-
-      ctx.fillStyle = bodyColor; ctx.fillRect(hx, hy, 12, 12); 
-      ctx.fillStyle = stripeColor; ctx.fillRect(hx + 4, hy, 2, 4);
-      ctx.fillStyle = bodyColor; ctx.fillRect(hx + 2, hy - 3, 3, 3); ctx.fillRect(hx + 9, hy - 3, 3, 3); 
-      
-      if (state === 'hit') {
-        ctx.fillStyle = isHell ? "#ff0000" : "#fff"; 
-        ctx.fillRect(hx+3, hy+3, 2, 1); ctx.fillRect(hx+4, hy+4, 1, 1); ctx.fillRect(hx+3, hy+5, 2, 1); 
-        ctx.fillRect(hx+8, hy+3, 2, 1); ctx.fillRect(hx+8, hy+4, 1, 1); ctx.fillRect(hx+8, hy+5, 2, 1); 
-        ctx.fillRect(hx+5, hy+8, 4, 3); ctx.fillStyle = stripeColor; ctx.fillRect(hx+6, hy+9, 2, 1);
-      } else {
-        ctx.fillStyle = eyeColor; ctx.fillRect(hx + 2, hy + 2, 4, 4);
-        ctx.fillStyle = "#FF69B4"; ctx.fillRect(hx + 2, hy + 2, 2, 1); ctx.fillRect(hx + 2, hy + 3, 1, 2); 
-        ctx.fillStyle = "#FFD700"; ctx.fillRect(hx + 4, hy + 2, 2, 1); ctx.fillRect(hx + 5, hy + 3, 1, 2); 
-        ctx.fillStyle = subEyeColor; ctx.fillRect(hx + 3, hy + 4, 2, 1); ctx.fillRect(hx + 4, hy + 5, 1, 1); 
-        ctx.fillStyle = "#9370DB"; ctx.fillRect(hx + 3, hy + 3, 1, 1); 
-        
-        ctx.fillStyle = eyeColor; ctx.fillRect(hx + 7, hy + 2, 4, 4);
-        ctx.fillStyle = "#FF69B4"; ctx.fillRect(hx + 7, hy + 2, 2, 1); ctx.fillRect(hx + 7, hy + 3, 1, 2); 
-        ctx.fillStyle = "#FFD700"; ctx.fillRect(hx + 9, hy + 2, 2, 1); ctx.fillRect(hx + 10, hy + 3, 1, 2); 
-        ctx.fillStyle = subEyeColor; ctx.fillRect(hx + 8, hy + 4, 2, 1); ctx.fillRect(hx + 9, hy + 5, 1, 1); 
-        ctx.fillStyle = "#9370DB"; ctx.fillRect(hx + 8, hy + 3, 1, 1); 
-      }
-
-      if (state !== 'hit') {
-        if (isBoost) {
-          ctx.fillStyle = isHell ? "#333" : "#ffffff"; ctx.fillRect(hx + 10, hy + 8, 6, 2); 
-          ctx.fillStyle = "#ff0000"; ctx.fillRect(hx + 15, hy + 8, 1, 2); 
-        } else {
-          ctx.fillStyle = isHell ? "#333" : "#ffffff"; ctx.fillRect(x + 28, y - 2, 6, 2); 
-          ctx.fillStyle = "#ff0000"; ctx.fillRect(x + 33, y - 2, 1, 2); 
-        }
-      }
-      
-      ctx.fillStyle = bodyColor;
-      if (isBoost) {
-        if (state === 'jump') {
-          ctx.fillRect(x + 7, y + 14, 3, 6); ctx.fillRect(x + 14, y + 14, 3, 6);
-        } else if (state === 'hit') {
-          ctx.fillRect(x + 3, y + 14, 5, 3); ctx.fillRect(x + 15, y + 14, 5, 3); 
-        } else {
-          if (frame % 20 < 10) { 
-            ctx.fillRect(x + 7, y + 14, 3, 6); ctx.fillRect(x + 14, y + 12, 3, 4); 
-          } else { 
-            ctx.fillRect(x + 7, y + 12, 3, 4); ctx.fillRect(x + 14, y + 14, 3, 6); 
-          }
-        }
-      } else {
-        if (state === 'jump') {
-          ctx.fillRect(x, y + 14, 3, 5); ctx.fillRect(x + 6, y + 14, 3, 5); 
-          ctx.fillRect(x + 13, y + 14, 3, 5); ctx.fillRect(x + 19, y + 14, 3, 5);
-        } else if (state === 'hit') {
-          ctx.fillRect(x, y + 14, 5, 3); ctx.fillRect(x + 17, y + 14, 5, 3); 
-        } else {
-          if (frame % 20 < 10) { 
-            ctx.fillRect(x+1, y + 14, 4, 4); ctx.fillRect(x + 12, y + 14, 4, 4); 
-          } else { 
-            ctx.fillRect(x+5, y + 14, 4, 4); ctx.fillRect(x + 17, y + 14, 4, 4); 
-          }
-        }
-      }
-    }
-
-    function drawRock(x, y) { ctx.fillStyle = "#444"; ctx.fillRect(x, y, 20, 16); ctx.fillStyle = "#666"; ctx.fillRect(x+2, y+2, 6, 6); ctx.fillRect(x+12, y+8, 5, 5); ctx.fillStyle = "#222"; ctx.fillRect(x+5, y+10, 8, 4); }
-    function drawCrow(x, y, frame) { ctx.fillStyle = "#111"; ctx.fillRect(x, y, 16, 8); ctx.fillRect(x - 5, y - 2, 6, 6); ctx.fillStyle="#ff8c00"; ctx.fillRect(x-8, y, 3, 2); ctx.fillStyle = "#111"; if (frame % 30 < 15) { ctx.fillRect(x+3, y - 6, 10, 6); } else { ctx.fillRect(x+3, y + 4, 10, 6); } }
-    function drawGanjaCoin(x, y) { ctx.fillStyle = "#ffd700"; ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#b8860b"; ctx.lineWidth=1; ctx.stroke(); ctx.fillStyle = "#10b981"; ctx.fillRect(x-1, y-6, 2, 12); ctx.fillRect(x-5, y-2, 10, 2); ctx.fillRect(x-4, y-4, 2, 2); ctx.fillRect(x+2, y-4, 2, 2); ctx.fillRect(x-3, y+2, 2, 2); ctx.fillRect(x+1, y+2, 2, 2); }
-
-    // 🐈 タイトル(モード選択)画面用：キャラクターが左右にてくてく歩くアニメーション
-    // (本編のゲームロジック・ctx とは完全に独立した、専用の小さいcanvasで動かす)
-    (function() {
-      const walkCanvas = document.getElementById('titleWalkCanvas');
-      if (!walkCanvas) return;
-
-      const walkCtx = walkCanvas.getContext('2d');
-
-      const CAT_W = 24, MARGIN = 10, SPEED = 0.6;
-      let catX = (200 - CAT_W) / 2;
-      let direction = 1; // 1:右へ, -1:左へ
-      let walkFrame = 0;
-      let rafId = null;
-
-      function drawTitleCat(x, y, frame, facingRight) {
-        walkCtx.save();
-        if (!facingRight) {
-          // 左向きのときは水平反転して描く(通常は右向きの絵として描いているため)
-          walkCtx.translate(x * 2 + CAT_W, 0);
-          walkCtx.scale(-1, 1);
-        }
-        const bodyColor = "#87CEEB", stripeColor = "#4169E1", eyeColor = "#ffffff";
-        walkCtx.fillStyle = bodyColor; walkCtx.fillRect(x, y, 22, 14);
-        walkCtx.fillStyle = stripeColor; walkCtx.fillRect(x + 4, y, 3, 14); walkCtx.fillRect(x + 11, y, 3, 14);
-        const hx = x + 16, hy = y - 10;
-        walkCtx.fillStyle = bodyColor; walkCtx.fillRect(hx, hy, 12, 12);
-        walkCtx.fillStyle = stripeColor; walkCtx.fillRect(hx + 4, hy, 2, 4);
-        walkCtx.fillStyle = bodyColor; walkCtx.fillRect(hx + 2, hy - 3, 3, 3); walkCtx.fillRect(hx + 9, hy - 3, 3, 3);
-        walkCtx.fillStyle = eyeColor; walkCtx.fillRect(hx + 2, hy + 2, 4, 4); walkCtx.fillRect(hx + 7, hy + 2, 4, 4);
-        walkCtx.fillStyle = "#9370DB"; walkCtx.fillRect(hx + 3, hy + 3, 1, 1); walkCtx.fillRect(hx + 8, hy + 3, 1, 1);
-        walkCtx.fillStyle = "#ffffff"; walkCtx.fillRect(x + 28, y - 2, 6, 2);
-        walkCtx.fillStyle = bodyColor;
-        if (frame % 20 < 10) {
-          walkCtx.fillRect(x + 1, y + 14, 4, 4); walkCtx.fillRect(x + 12, y + 14, 4, 4);
-        } else {
-          walkCtx.fillRect(x + 5, y + 14, 4, 4); walkCtx.fillRect(x + 17, y + 14, 4, 4);
-        }
-        walkCtx.restore();
-      }
-
-      function isTitleVisible() {
-        const overlay = document.getElementById('setupOverlay');
-        return !!overlay && overlay.style.display !== 'none';
-      }
-
-      function tickTitleWalk() {
-        if (!isTitleVisible()) { rafId = null; return; }
-        walkCtx.clearRect(0, 0, 200, 50);
-        catX += SPEED * direction;
-        walkFrame++;
-        if (catX > 200 - CAT_W - MARGIN) direction = -1;
-        if (catX < MARGIN) direction = 1;
-        drawTitleCat(catX, 12, walkFrame, direction === 1);
-        rafId = requestAnimationFrame(tickTitleWalk);
-      }
-
-      // タイトル画面が(再)表示されるたびにアニメーションを再開する
-      setInterval(function() {
-        if (isTitleVisible() && rafId === null) {
-          rafId = requestAnimationFrame(tickTitleWalk);
-        }
-      }, 300);
-
-      if (isTitleVisible()) {
-        rafId = requestAnimationFrame(tickTitleWalk);
-      }
-    })();
-
-    function drawDiamond(x, y) {
-      ctx.fillStyle = "#00FFFF";
-      ctx.beginPath();
-      ctx.moveTo(x, y - 9); 
-      ctx.lineTo(x + 7, y - 2); 
-      ctx.lineTo(x + 4, y + 8); 
-      ctx.lineTo(x - 4, y + 8); 
-      ctx.lineTo(x - 7, y - 2); 
-      ctx.closePath();
-      ctx.fill();
-      
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(x - 2, y - 5, 4, 3);
-    }
-
-    function drawClouds() {
-      ctx.fillStyle = (gameMode === 'HELL') ? "rgba(255, 100, 100, 0.15)" : "rgba(255, 255, 255, 0.4)";
-      clouds.forEach(function(c) {
-        ctx.fillRect(c.x, c.y, c.width, 10);
-        ctx.fillRect(c.x + 5, c.y - 5, c.width - 10, 5);
-        ctx.fillRect(c.x + 10, c.y - 10, c.width - 20, 5);
-        if (!isPaused && !gameOver && !isReviving) c.x -= c.speed;
-        if (c.x + c.width < 0) {
-          c.x = 240 + Math.random() * 50;
-          c.y = 15 + Math.random() * 30;
-        }
-      });
-    }
-
-    function drawGround() {
-      ctx.fillStyle="#444"; ctx.fillRect(0, 133, 240, 27); 
-      ctx.fillRect(0, 133, 240, 2);
-      ctx.fillStyle = (gameMode === 'HELL') ? "#111" : "#222";
-      groundDots.forEach(function(d) {
-        ctx.fillRect(d.x, d.y, d.width, 2);
-        if (!isPaused && !gameOver && !isReviving) d.x -= gameSpeed;
-        if (d.x < -10) d.x = 240 + Math.random() * 20;
-      });
-    }
-
-    function drawStaminaBar() {
-      const barWidth = 60;
-      const barHeight = 6;
-      const x = 240 - barWidth - 5; 
-      const y = 8;                  
-      
-      ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
-      ctx.fillRect(x, y, barWidth, barHeight);
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x, y, barWidth, barHeight);
-      
-      const fillWidth = (currentStamina / maxStamina) * barWidth;
-      
-      if (currentStamina < 1) {
-        ctx.fillStyle = "#ff4444";
-      } else {
-        ctx.fillStyle = "#10b981";
-      }
-      ctx.fillRect(x, y, fillWidth, barHeight);
-
-      ctx.fillStyle = "#ffffff";
-      for (let i = 1; i < maxStamina; i++) {
-         ctx.fillRect(x + (barWidth / maxStamina) * i, y, 1, barHeight);
-      }
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 8px 'Courier New'";
-      ctx.textAlign = "right";
-      ctx.fillText("JUMP", x - 3, y + 6);
-      ctx.textAlign = "left";
-    }
-
-    // 🌀 初回プレイ前だけの「READY→ビーム降下→着地」演出(ロックマン風)
-    function playIntroSequence(onComplete) {
-      const LANDING_X = 20, LANDING_Y = 115;
-      let step = 0;
-      let stepStartTime = performance.now();
-      // 🧊 演出中は背景(雲・地面)が動かないよう、一時的にポーズ扱いにする
-      //    (resetGame()が呼ばれる時に自動でfalseに戻る)
-      isPaused = true;
-
-      function drawSceneBackground() {
-        ctx.fillStyle = (gameMode === 'HELL') ? "#2d0202" : "#8b956d";
-        ctx.fillRect(0, 0, 240, 160);
-        drawClouds();
-        drawGround();
-      }
-
-      function frame(now) {
-        const elapsed = now - stepStartTime;
-
-        if (step === 0) {
-          // READYを5回点滅させる(200msごとに切り替え、合計1000ms)
-          drawSceneBackground();
-          const blinkIndex = Math.floor(elapsed / 200);
-          if (blinkIndex % 2 === 0) {
-            ctx.font = "bold 16px 'Courier New'";
-            ctx.fillStyle = "#ffffff";
-            ctx.textAlign = "center";
-            ctx.fillText("READY", 120, 82);
-            ctx.textAlign = "left";
-          }
-          if (elapsed >= 1000) {
-            step = 1;
-            stepStartTime = now;
-            playSound('teleport');
-          }
-        } else if (step === 1) {
-          // ビームが空から着地点まで一気に降りてくる(320ms)
-          drawSceneBackground();
-          const progress = Math.min(elapsed / 320, 1);
-          const beamBottom = progress * (LANDING_Y + 4);
-          ctx.fillStyle = "#eafcff";
-          ctx.fillRect(LANDING_X + 8, 0, 6, beamBottom);
-          ctx.fillStyle = "rgba(120, 230, 255, 0.5)";
-          ctx.fillRect(LANDING_X + 5, 0, 12, beamBottom);
-          if (progress >= 1) {
-            step = 2;
-            stepStartTime = now;
-          }
-        } else if (step === 2) {
-          // 着地の瞬間:シアン色のシルエットでパッと実体化(180ms)
-          drawSceneBackground();
-          ctx.fillStyle = "rgba(120, 230, 255, 0.35)";
-          ctx.beginPath();
-          ctx.ellipse(LANDING_X + 11, LANDING_Y + 18, 16, 5, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.save();
-          ctx.globalAlpha = 0.85;
-          ctx.filter = "brightness(2) saturate(0.3)";
-          drawGanjaCat(LANDING_X, LANDING_Y, 'run', 0);
-          ctx.restore();
-          if (elapsed >= 180) {
-            step = 3;
-            stepStartTime = now;
-          }
-        } else if (step === 3) {
-          // 通常の色にパッと切り替わって、少し余韻を残して終了(150ms)
-          drawSceneBackground();
-          drawGanjaCat(LANDING_X, LANDING_Y, 'run', 0);
-          if (elapsed >= 150) {
-            onComplete();
-            return;
-          }
-        }
-
-        requestAnimationFrame(frame);
-      }
-
-      requestAnimationFrame(frame);
-    }
-
-    let introPlayed = false;
-
-    // 🤖 人間チェック：30回プレイするごとに、ランダムな6個のキー（十字キー・A・B）を順番に押してもらう。
-    //    まちがえたらタイトルに戻る。放置や自動プレイ（押しっぱなし・同じ操作の繰り返し）対策
-    const HUMAN_CHECK_EVERY = 30;   // 何回プレイするごとにチェックするか
-    const HUMAN_CHECK_LEN = 6;      // 押す個数
-    let playsSinceCheck = 0, humanChecking = false, hcSeq = [], hcPos = 0, hcState = "";   // hcState: "" / "ok" / "ng"
-    try { playsSinceCheck = parseInt(window.localStorage.getItem("gcr1PlaysSinceCheck") || "0", 10) || 0; } catch (e) {}
-    function savePlaysSinceCheck() { try { window.localStorage.setItem("gcr1PlaysSinceCheck", String(playsSinceCheck)); } catch (e) {} }
-    function humanCheckDue() { return playsSinceCheck >= HUMAN_CHECK_EVERY; }
-    function beginHumanCheck() {
-      const syms = ["U", "D", "L", "R", "A", "B"];
-      const buf = new Uint32Array(HUMAN_CHECK_LEN);
-      try { window.crypto.getRandomValues(buf); } catch (e) { for (let i = 0; i < buf.length; i++) buf[i] = Math.floor(Math.random() * 4294967296); }
-      hcSeq = Array.prototype.map.call(buf, function(n) { return syms[n % syms.length]; });
-      hcPos = 0; hcState = ""; humanChecking = true;
-      isPaused = false; confirmTitle = false;
-      drawHumanCheck();
-    }
-    function drawHumanSym(sym, cx, cy, color) {
-      ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = 2;
-      if (sym === "A" || sym === "B") {
-        ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2); ctx.stroke();
-        ctx.font = "bold 13px 'Courier New'"; ctx.textAlign = "center"; ctx.fillText(sym, cx, cy + 5); ctx.textAlign = "left";
-        return;
-      }
-      const d = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] }[sym];
-      const dx = d[0], dy = d[1];
-      ctx.beginPath();
-      ctx.moveTo(cx + dx * 10, cy + dy * 10);
-      ctx.lineTo(cx - dx * 6 + dy * 9, cy - dy * 6 + dx * 9);
-      ctx.lineTo(cx - dx * 6 - dy * 9, cy - dy * 6 - dx * 9);
-      ctx.closePath(); ctx.fill();
-    }
-    function drawHumanCheck() {
-      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 240, 160);
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#fbbf24"; ctx.font = "bold 15px 'Courier New'"; ctx.fillText("HUMAN CHECK", 120, 28);
-      ctx.fillStyle = "#94a3b8"; ctx.font = "bold 9px 'Courier New'"; ctx.fillText("PRESS IN THIS ORDER", 120, 44);
-      const w = 32, gap = 4, x0 = (240 - (HUMAN_CHECK_LEN * w + (HUMAN_CHECK_LEN - 1) * gap)) / 2, y0 = 58;
-      for (let i = 0; i < HUMAN_CHECK_LEN; i++) {
-        const x = x0 + i * (w + gap);
-        const done = i < hcPos, cur = (i === hcPos && hcState === "");
-        ctx.fillStyle = done ? "#065f46" : "#1e293b"; ctx.fillRect(x, y0, w, 36);
-        ctx.strokeStyle = cur ? "#fbbf24" : (done ? "#34d399" : "#475569"); ctx.lineWidth = cur ? 2 : 1; ctx.strokeRect(x, y0, w, 36);
-        drawHumanSym(hcSeq[i], x + w / 2, y0 + 18, done ? "#6ee7b7" : (cur ? "#fde68a" : "#e2e8f0"));
-      }
-      ctx.textAlign = "center";
-      if (hcState === "ng") { ctx.fillStyle = "#f87171"; ctx.font = "bold 14px 'Courier New'"; ctx.fillText("WRONG!", 120, 126); }
-      else if (hcState === "ok") { ctx.fillStyle = "#6ee7b7"; ctx.font = "bold 14px 'Courier New'"; ctx.fillText("OK!", 120, 126); }
-      else {
-        ctx.fillStyle = "#f87171"; ctx.font = "bold 8px 'Courier New'"; ctx.fillText("WRONG KEY = BACK TO TITLE", 120, 124);
-        ctx.fillStyle = "#94a3b8"; ctx.fillText("D-PAD / A / B  (KEYBOARD: ARROWS, Z=A, X=B)", 120, 140);
-      }
-      ctx.textAlign = "left";
-    }
-    function humanCheckInput(sym) {
-      if (!humanChecking || hcState !== "") return;
-      if (sym === hcSeq[hcPos]) {
-        hcPos++;
-        try { playSound('coin'); } catch (e) {}
-        if (hcPos >= HUMAN_CHECK_LEN) {
-          hcState = "ok"; drawHumanCheck();
-          setTimeout(function() {
-            if (!humanChecking) return;
-            humanChecking = false; hcState = ""; playsSinceCheck = 0; savePlaysSinceCheck();
-            startGame();
-          }, 450);
-          return;
-        }
-        drawHumanCheck();
-      } else {
-        hcState = "ng"; drawHumanCheck();
-        try { playSound('hit'); } catch (e) {}
-        setTimeout(function() { if (humanChecking) returnToTitle(); }, 800);   // まちがえたらタイトルへ
-      }
-    }
-    function keyToSym(code) {
-      return { ArrowUp: "U", ArrowDown: "D", ArrowLeft: "L", ArrowRight: "R", KeyA: "A", KeyZ: "A", KeyB: "B", KeyX: "B" }[code] || "";
-    }
-
-    function startGame() { 
-      const overlay = document.getElementById("setupOverlay");
-      if (overlay) overlay.style.display = "none";
-      const rewardOverlay = document.getElementById("rewardOverlay");
-      if (rewardOverlay) rewardOverlay.style.display = "none";
-
-      if (humanChecking) return;   // 人間チェック中は、ゲームを始めない
-      if (humanCheckDue()) { beginHumanCheck(); return; }
-      playsSinceCheck++; savePlaysSinceCheck();
-      
-      if (gameMode === 'HELL' && gameOver) {
-        startRevivalRitual();
-        return;
-      }
-
-      if (!introPlayed) {
-        introPlayed = true;
-        playIntroSequence(function() {
-          resetGame(); 
-          isPlaying = true; 
-          gameLoop(); 
-        });
-        return;
-      }
-
-      resetGame(); 
-      isPlaying = true; 
-      gameLoop(); 
-    }
-    
-    function returnToTitle() {
-      confirmTitle = false;
-      humanChecking = false; hcState = "";
-      bgmOff();   // タイトル画面に戻ったらBGMを止める
-      try { loadTitleBoard(); } catch (e) {}
-      const overlay = document.getElementById("setupOverlay");
-      if (overlay) overlay.style.display = "flex";
-      const rewardOverlay = document.getElementById("rewardOverlay");
-      if (rewardOverlay) rewardOverlay.style.display = "none";
-      isPlaying = false;
-      gameOver = false;
-      isExploding = false;
-      isReviving = false;
-      // 🌀 モード選択画面に戻ったので、次にモードを選んだ時にまた演出が出るようにする
-      introPlayed = false;
-    }
-    
-    function resetGame() { 
-      gameOver = false;
-      isPaused = false; showLeaderboard = false; 
-      score = 0; currentLevel = 1; playerY = 115; obstacles = [];
-      coins = []; 
-      frameCount = 0; gameSpeed = speedMap[1]; 
-      activePlayTime = 0;
-      lastFrameTimestamp = null;
-
-      // 🔑 ゲームが(再)スタートするたびに、新しいセッショントークンを発行してもらう
-      // （モード選択からでも、その場のリトライからでも、必ずここを通る）
-      sessionToken = "";
-      requestNewSessionToken();
-      
-      const statusMsg = document.getElementById("statusMessage");
-      if (statusMsg) {
-        statusMsg.innerText = "";
-        statusMsg.style.color = "#333";
-      }
-      
-      const rewardOverlay = document.getElementById("rewardOverlay");
-      if (rewardOverlay) rewardOverlay.style.display = "none";
-
-      hellLives = 3;
-      hitFlashFrames = 0;
-      isExploding = false;
-      isReviving = false;
-      particles = [];
-
-      currentStamina = maxStamina; 
-      jumpBufferCounter = 0;
-
-      // 🌥️ すでに雲・地面の模様があれば、そのまま使う(演出からの続きが自然に見えるように)
-      if (clouds.length === 0) {
-        for(let i=0; i<4; i++) clouds.push({x: Math.random()*240, y: 15 + Math.random()*30, speed: 0.2 + Math.random()*0.4, width: 20 + Math.random()*20});
-      }
-      if (groundDots.length === 0) {
-        for(let i=0; i<30; i++) groundDots.push({x: Math.random()*240, y: 135 + Math.random()*20, width: 1 + Math.random()*3});
-      }
-    }
-
-    // 🔄 トークン取得に失敗しても、自動で数回リトライする
-    //    (Val Town経由になり、まれに通信が失敗することがあるための保険)
-    function requestNewSessionToken(attemptsLeft) {
-      if (attemptsLeft === undefined) attemptsLeft = 4;
-      console.log("[DEBUG] startSession リクエスト送信 (残り試行回数:", attemptsLeft, ")", new Date().toISOString());
-      callGasApi("startSession").then(function(data) {
-        if (data && data.status === "success" && data.token) {
-          sessionToken = data.token;
-          console.log("[DEBUG] startSession 成功、token受領:", sessionToken, new Date().toISOString());
-        } else {
-          console.warn("[DEBUG] startSession 応答が異常:", data, new Date().toISOString());
-          if (attemptsLeft > 1) {
-            setTimeout(function() { requestNewSessionToken(attemptsLeft - 1); }, 500);
-          }
-        }
-      }).catch(function(err) {
-        console.error("startSession failed:", err, new Date().toISOString());
-        if (attemptsLeft > 1) {
-          setTimeout(function() { requestNewSessionToken(attemptsLeft - 1); }, 500);
-        }
-      });
-    }
-    
-    // 🚀 先行入力および跳躍処理を適用した triggerJump
-    function triggerJump() { 
-      if (!isPlaying || isPaused || isReviving) return; 
-      if (gameOver) { 
-        if (isSaving) return;
-        const statusMsg = document.getElementById("statusMessage");
-        if (statusMsg) statusMsg.innerText = ""; 
-        startGame(); 
-        return;
-      } 
-      
-      if (playerY === 115) { 
-        if (currentStamina >= 1) {
-          playerVelocityY = -12.3; // 🚀 初期速度をわずかにUP (-11.8 → -12.3)
-          isJumping = true; 
-          currentStamina -= 1; 
-          jumpBufferCounter = 0;
-          playSound('jump');
-        }
-      } else {
-        // 空中にいる場合は先行入力バッファにセット
-        jumpBufferCounter = JUMP_BUFFER_TIME;
-      }
-    }
-    
-    function handleDpadClick(event) {
-      if (humanChecking) {   // 人間チェック中：押した位置から、上下左右のどれかを判定する
-        const pt = (event.touches && event.touches[0]) || event;
-        const r = document.getElementById("dpadControl").getBoundingClientRect();
-        const dx = pt.clientX - (r.left + r.width / 2), dy = pt.clientY - (r.top + r.height / 2);
-        humanCheckInput(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "L" : "R") : (dy < 0 ? "U" : "D"));
-        return;
-      }
-      if (isReviving) return; 
-      if (showLeaderboard) {
-        changeLeaderboardPage(1); 
-      } else {
-        triggerJump();
-      }
-    }
-
-    function changeLeaderboardPage(dir) {
-      if (!showLeaderboard) return;
-      leaderboardCurrentPage += dir;
-      if (leaderboardCurrentPage < 0) leaderboardCurrentPage = 2;
-      if (leaderboardCurrentPage > 2) leaderboardCurrentPage = 0;
-      drawPauseScreen();
-    }
-
-    function togglePause() {
-      if (!isPlaying || gameOver || isReviving) return;
-      isPaused = !isPaused; confirmTitle = false;
-      if (isPaused) {
-        lastFrameTimestamp = null;
-        showLeaderboard = false; 
-        leaderboardCurrentPage = 0; 
-        pauseFrame = ctx.getImageData(0, 0, 240, 160); 
-        drawPauseScreen();
-      } else {
-        requestAnimationFrame(gameLoop);
-      }
-    }
-
-    function showLeaderboardScreen() {   // SELECTボタン：ポーズ中ならタイトルに戻る確認／ゲームオーバー画面ならタイトルへ
-      if (gameOver) {
-        if (isSaving) return;
-        returnToTitle();
-        return;
-      }
-      if (confirmTitle) return;
-      if (!isPaused || isReviving) return;
-      confirmTitle = true; drawPauseScreen();
-    }
-
-    function drawPauseScreen() {
-      if (!isPaused) return;
-      ctx.putImageData(pauseFrame, 0, 0);
-      ctx.fillStyle = "rgba(0,0,0,0.6)"; ctx.fillRect(0, 0, 240, 160);
-      
-      ctx.fillStyle = "#fff";
-      ctx.font = "bold 22px 'Courier New'"; ctx.textAlign = "center"; ctx.fillText("PAUSE", 120, 70);
-      ctx.font = "bold 9px 'Courier New'";
-      ctx.fillText("START : RESUME", 120, 100);
-      ctx.fillText("SELECT : BACK TO TITLE", 120, 114);
-      if (confirmTitle) {
-        ctx.fillStyle = "rgba(0,0,0,0.75)"; ctx.fillRect(0, 0, 240, 160);
-        ctx.fillStyle = "#0f172a"; ctx.fillRect(30, 48, 180, 66);
-        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2; ctx.strokeRect(30, 48, 180, 66);
-        ctx.textAlign = "center"; ctx.font = "bold 12px 'Courier New'";
-        ctx.fillStyle = "#ffffff"; ctx.fillText("RETURN TO TITLE?", 120, 74);
-        ctx.fillStyle = "#6ee7b7"; ctx.fillText("A : YES", 78, 100);
-        ctx.fillStyle = "#fca5a5"; ctx.fillText("B : NO", 162, 100);
-      }
-      ctx.textAlign = "left";
-    }
-
-    function answerTitleConfirm(yes) {
-      if (!confirmTitle) return;
-      confirmTitle = false;
-      if (yes) { returnToTitle(); } else { drawPauseScreen(); }   // NOならポーズ画面に戻る
-    }
-
-    // ===== 💀 復活の儀式（ヘルモード） =====
-    // 流れ：雷→オーラが集まる ×3回（だんだん速く）→ 首だけが宙に復活 → 首から体・下半身が生えてくる → 落下して着地
-    // 長さは以前の3倍（300→900フレーム。60フレーム＝1秒なので、約15秒）
-    const REVIVAL_TOTAL = 900;                 // 全体の長さ
-    const REVIVAL_STRIKES = [1, 150, 290];     // 雷が落ちるフレーム（間隔がだんだん短くなる）
-    const REVIVAL_CHARGE_END = 400;            // 「雷→オーラ集合」の終わり
-    const REVIVAL_HEAD_START = 420;            // 首が現れる
-    const REVIVAL_GROW_START = 600;            // 首から体が生え始める
-    const REVIVAL_GROW_END = 800;              // 体が生え終わる
-    const REVIVAL_LAND = 835;                  // 着地
-    const REVIVAL_FLOAT_H = 40;                // 首が浮く高さ
-    let revivalBolts = [], revivalFx = [], revivalCracks = [];
-    let revivalClock = 0, revivalLast = 0, revivalStep = 0, revivalNextTick = 0;
-
-    function makeRevivalBolt(cx, cy) {   // ギザギザの雷の通り道
-      const pts = [[cx + (Math.random() - 0.5) * 50, 0]], n = 7;
-      for (let i = 1; i < n; i++) pts.push([cx + (Math.random() - 0.5) * 36 * (1 - i / n) + (Math.random() - 0.5) * 8, cy * i / n]);
-      pts.push([cx, cy]);
-      return pts;
-    }
-    function revivalFloat(t) {   // 首（のちに全身）が浮いている高さ
-      if (t < REVIVAL_GROW_END) return REVIVAL_FLOAT_H + 3 * Math.sin(t * 0.1);
-      if (t < REVIVAL_LAND) { const u = (t - REVIVAL_GROW_END) / (REVIVAL_LAND - REVIVAL_GROW_END); return REVIVAL_FLOAT_H * (1 - u * u); }
-      return 0;
-    }
-
-    function startRevivalRitual() {
-      isReviving = true;
-      lastFrameTimestamp = null;
-      gameOver = false;
-      isPlaying = true;
-      revivalTimer = 0;
-      revivalParticles = []; revivalFx = [];
-      revivalClock = 0; revivalLast = 0; revivalStep = 0; revivalNextTick = 20;
-      const centerX = 20 + 11, centerY = 115 + 7;
-      revivalBolts = REVIVAL_STRIKES.map(function() { return makeRevivalBolt(centerX, centerY); });
-      revivalCracks = [];
-      for (let i = 0; i < 7; i++) revivalCracks.push({ dir: (i / 6) * 2 - 1 + (Math.random() - 0.5) * 0.25, len: 22 + Math.random() * 48, wob: 2 + Math.random() * 5 });
-      requestAnimationFrame(revivalLoop);
-    }
-
-    // 1フレーム分の進行（音・粒の発生・粒の動き）。画面の更新頻度（60Hz/120Hz）に関係なく、同じ長さになるよう時間で進める
-    function revivalSim(t) {
-      const cx = 31, cy = 122;
-      if (REVIVAL_STRIKES.indexOf(t) >= 0) playSound('thunder');
-      if (t >= revivalNextTick && t < REVIVAL_CHARGE_END) {   // チャージの鼓動：だんだん間隔が短くなる
-        playSound('gather');
-        const ch = (t - 1) / (REVIVAL_CHARGE_END - 1);
-        revivalNextTick = t + Math.max(7, Math.round(42 - 36 * ch));
-      }
-      if (t === REVIVAL_HEAD_START) playSound('glow');
-      if (t === REVIVAL_GROW_START) playSound('form');
-      if (t === REVIVAL_LAND) {
-        playSound('thunder'); playSound('form');
-        for (let i = 0; i < 40; i++) revivalFx.push({ type: 'dust', x: 20 + Math.random() * 44, y: 132, vx: (Math.random() - 0.5) * 5, vy: -Math.random() * 3.2, g: 0.18, life: 40 + Math.random() * 30, age: 0, size: 1 + Math.random() * 3, color: Math.random() > 0.5 ? "#10b981" : "#1a1a1a" });
-      }
-      // オーラの粒：チャージが進むほど、たくさん・速く集まる
-      if (t >= 6 && t < REVIVAL_CHARGE_END) {
-        const rate = t < 150 ? 0.5 : (t < 290 ? 1.3 : 3.0);
-        const life = t < 150 ? 70 : (t < 290 ? 48 : 30);
-        const n = Math.floor(rate) + (Math.random() < rate - Math.floor(rate) ? 1 : 0);
-        const cols = ["#1a1a1a", "#ff2222", "#a855f7", "#7a1fa2"];
-        for (let i = 0; i < n; i++) revivalFx.push({ type: 'aura', ang: Math.random() * Math.PI * 2, dist: (t < 290 ? 70 : 55) + Math.random() * 80, life: life, age: 0, size: Math.random() * 3 + 1, color: cols[Math.floor(Math.random() * cols.length)] });
-      }
-      // 首〜体から立ちのぼる瘴気と、したたる黒いしずく
-      if (t >= REVIVAL_HEAD_START && t < REVIVAL_LAND) {
-        const hy = 105 - revivalFloat(t);
-        if (Math.random() < 0.7) revivalFx.push({ type: 'smoke', x: 36 + (Math.random() - 0.5) * 14, y: hy + 8, vx: (Math.random() - 0.5) * 0.6, vy: -0.2 - Math.random() * 0.5, g: -0.004, life: 40 + Math.random() * 40, age: 0, size: 2 + Math.random() * 3, color: Math.random() > 0.5 ? "#3b0a45" : "#5a0a0a" });
-        if (t >= REVIVAL_GROW_START && Math.random() < 0.6) revivalFx.push({ type: 'drip', x: 12 + Math.random() * 30, y: hy + 10 + Math.random() * 14, vx: 0, vy: 0.3, g: 0.12, life: 28 + Math.random() * 14, age: 0, size: 1 + Math.random() * 2, color: Math.random() > 0.4 ? "#0a0a0a" : "#aa0000" });
-      }
-      revivalFx.forEach(function(p) {
-        p.age++;
-        if (p.type !== 'aura') { p.x += p.vx; p.y += p.vy; p.vy += p.g; }
-      });
-      revivalFx = revivalFx.filter(function(p) { return p.age < p.life; });
-    }
-
-    function revivalLoop(ts) {
-      if (!isReviving) return;
-      const now = (typeof ts === 'number') ? ts : performance.now();
-      if (!revivalLast) revivalLast = now;
-      revivalClock += Math.min(now - revivalLast, 50) / (1000 / 60);   // 経過時間を「60フレーム／秒」に換算
-      revivalLast = now;
-      const target = Math.floor(revivalClock);
-      while (revivalStep < target && revivalStep < REVIVAL_TOTAL) { revivalStep++; revivalSim(revivalStep); }
-      revivalTimer = revivalStep;
-      const t = revivalTimer;
-
-      const catX = 20, catY = 115;
-      const centerX = catX + 11, centerY = catY + 7;
-      const H = revivalFloat(t);
-
-      // --- 画面の揺れ（雷・復活・体が生える間・着地）---
-      let shake = 0;
-      REVIVAL_STRIKES.forEach(function(fs) { const a = t - fs; if (a >= 0 && a < 14) shake = Math.max(shake, 5 * (1 - a / 14)); });
-      if (t >= REVIVAL_HEAD_START && t < REVIVAL_LAND) shake = Math.max(shake, t >= REVIVAL_GROW_START ? 1.8 : 0.7);
-      if (t >= REVIVAL_LAND && t < REVIVAL_LAND + 40) shake = Math.max(shake, 8 * (1 - (t - REVIVAL_LAND) / 40));
-      ctx.save();
-      ctx.translate((Math.random() - 0.5) * 2 * shake, (Math.random() - 0.5) * 2 * shake);
-
-      // --- 背景 ---
-      ctx.fillStyle = "#2d0202"; ctx.fillRect(-10, -10, 260, 180);
-      drawClouds();
-      drawGround();
-      const charge = Math.max(0, Math.min(1, (t - 1) / (REVIVAL_CHARGE_END - 1)));
-      ctx.fillStyle = "rgba(30, 0, 50, " + (0.12 + 0.18 * charge + 0.06 * Math.sin(t * 0.12)) + ")";   // 不気味に脈打つ暗い霧
-      ctx.fillRect(-10, -10, 260, 180);
-
-      // --- 地面のひび割れ（首が現れてから、広がっていく）---
-      if (t >= REVIVAL_HEAD_START - 20 && t < REVIVAL_LAND + 30) {
-        const spread = Math.min(1, (t - (REVIVAL_HEAD_START - 20)) / 340);
-        ctx.save();
-        ctx.shadowColor = "#ff2200"; ctx.shadowBlur = 6;
-        ctx.strokeStyle = "rgba(255, 60, 20, " + (0.9 * (t > REVIVAL_LAND ? Math.max(0, 1 - (t - REVIVAL_LAND) / 30) : 1)) + ")";
-        ctx.lineWidth = 1.5;
-        revivalCracks.forEach(function(c) {
-          ctx.beginPath(); ctx.moveTo(centerX, 135);
-          const segs = 6;
-          for (let i = 1; i <= segs; i++) {
-            const f = i / segs * spread;
-            ctx.lineTo(centerX + c.dir * c.len * 1.6 * f, 135 + (i % 2 ? c.wob : -c.wob * 0.3) + 8 * f);
-          }
-          ctx.stroke();
-        });
-        ctx.restore();
-      }
-
-      // --- チャージ中の核（雷が落ちるたびにふくらみ、だんだん速く脈打つ）---
-      if (t >= 1 && t < REVIVAL_HEAD_START) {
-        let bump = 0;
-        REVIVAL_STRIKES.forEach(function(fs) { const a = t - fs; if (a >= 0 && a < 22) bump = Math.max(bump, 1 - a / 22); });
-        const crit = t >= REVIVAL_CHARGE_END ? (t - REVIVAL_CHARGE_END) / (REVIVAL_HEAD_START - REVIVAL_CHARGE_END) : 0;   // 限界まで溜まる
-        const pulse = 1 + 0.25 * Math.sin(t * (0.1 + charge * 0.9));
-        const r = (2 + 12 * charge + 6 * bump + 10 * crit) * pulse;
-        const glow = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, r * 3.5);
-        glow.addColorStop(0, "rgba(168, 85, 247, 0.75)");
-        glow.addColorStop(0.55, "rgba(255, 30, 30, 0.35)");
-        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(centerX, centerY, r * 3.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = crit > 0.5 ? "#f5e9ff" : "#7a1fa2";
-        ctx.beginPath(); ctx.arc(centerX, centerY, r, 0, Math.PI * 2); ctx.fill();
-      }
-
-      // --- 集まってくるオーラの粒 ---
-      revivalFx.forEach(function(p) {
-        if (p.type !== 'aura') return;
-        const u = p.age / p.life, e = u * u;   // 近づくほど加速する
-        ctx.fillStyle = p.color;
-        ctx.fillRect(centerX + Math.cos(p.ang) * p.dist * (1 - e), centerY + Math.sin(p.ang) * p.dist * (1 - e), p.size, p.size);
-      });
-
-      // --- 雷（3発）：白い閃光→ギザギザの稲妻→衝撃の輪 ---
-      REVIVAL_STRIKES.forEach(function(fs, i) {
-        const a = t - fs;
-        if (a < 0) return;
-        if (a < 18) {   // 衝撃の輪
-          ctx.strokeStyle = "rgba(255, 80, 80, " + (0.8 * (1 - a / 18)) + ")"; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.arc(centerX, centerY, 6 + a * 5, 0, Math.PI * 2); ctx.stroke();
-        }
-        if (a < 14 && a !== 3 && a !== 7) {   // 途中でちらつく
-          const pts = revivalBolts[i];
-          ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-          for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
-          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4 - a * 0.15; ctx.stroke();
-          ctx.strokeStyle = "#ff3333"; ctx.lineWidth = 1.5; ctx.stroke();
-        }
-        if (a < 6) { ctx.fillStyle = "rgba(255, 255, 220, " + (0.9 * (1 - a / 6)) + ")"; ctx.fillRect(-10, -10, 260, 180); }
-      });
-
-      // --- 限界まで溜まって、はじける ---
-      if (t >= REVIVAL_HEAD_START && t < REVIVAL_HEAD_START + 18) {
-        const a = t - REVIVAL_HEAD_START;
-        ctx.fillStyle = "rgba(16, 185, 129, " + (0.95 * (1 - a / 18)) + ")"; ctx.fillRect(-10, -10, 260, 180);
-        ctx.strokeStyle = "rgba(200, 120, 255, " + (1 - a / 18) + ")"; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(centerX, centerY - H, 10 + a * 6, 0, Math.PI * 2); ctx.stroke();
-      }
-
-      // --- ガンジャキャット本体 ---
-      if (t >= REVIVAL_HEAD_START) {
-        const cy2 = catY - H;
-        const hx = catX + 16, hy = cy2 - 10;   // 首（頭）の位置
-        const headClip = function() { ctx.beginPath(); ctx.rect(hx - 3, hy - 5, 27, 20); ctx.clip(); };
-        const sinceHead = t - REVIVAL_HEAD_START;
-
-        if (t < REVIVAL_GROW_START) {
-          // ① 首だけが復活：ちらつきながら、宙に浮かぶ
-          // 首の後ろに、赤い光（頭のまわりがぼうっと光る）
-          const flare = 0.5 + 0.5 * Math.sin(t * 0.25);
-          const hg = ctx.createRadialGradient(hx + 6, hy + 6, 2, hx + 6, hy + 6, 22);
-          hg.addColorStop(0, "rgba(255, 30, 30, " + (Math.min(1, sinceHead / 40) * (0.35 + 0.25 * flare)) + ")");
-          hg.addColorStop(1, "rgba(255, 0, 0, 0)");
-          ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(hx + 6, hy + 6, 22, 0, Math.PI * 2); ctx.fill();
-          ctx.save();
-          let ox = 0;
-          if (sinceHead < 80 && Math.random() < 0.25) ox = (Math.random() - 0.5) * 8;   // ノイズのようなズレ
-          ctx.globalAlpha = Math.min(1, sinceHead / 30) * ((sinceHead < 80 && Math.random() < 0.15) ? 0.4 : 1);
-          headClip();
-          drawGanjaCat(catX + ox, cy2, 'run', 0);
-          ctx.restore();
-        } else if (t < REVIVAL_GROW_END) {
-          // ② 首から、体・下半身が生えてくる：とげとげの不気味な形が、首を中心に広がって、そこだけ体が現れる
-          const p = (t - REVIVAL_GROW_START) / (REVIVAL_GROW_END - REVIVAL_GROW_START);
-          const pe = p * p * (3 - 2 * p);
-          const R = 12 + pe * 31;
-          const nx = hx + 6, ny = hy + 8;
-          const verts = [], N = 30;
-          for (let i = 0; i < N; i++) {
-            const ang = (i / N) * Math.PI * 2;
-            let f = 0.88 + 0.12 * Math.sin(ang * 3 + t * 0.15) + 0.08 * Math.sin(ang * 7 - t * 0.2);
-            if (i % 5 === 0) f *= 1.22;   // 触手のように伸びるとげ
-            verts.push([nx + Math.cos(ang) * R * f, ny + Math.sin(ang) * R * f]);
-          }
-          // 首からのびる黒赤い触手（体の後ろ側）
-          ctx.save(); ctx.lineCap = "round";
-          for (let i = 0; i < N; i += 5) {
-            ctx.strokeStyle = (i % 10 === 0) ? "rgba(10, 0, 10, 0.9)" : "rgba(120, 0, 0, 0.85)"; ctx.lineWidth = 2.5 * (1 - p * 0.6);
-            ctx.beginPath(); ctx.moveTo(nx, ny);
-            ctx.quadraticCurveTo((nx + verts[i][0]) / 2 + Math.sin(t * 0.2 + i) * 5, (ny + verts[i][1]) / 2 + Math.cos(t * 0.2 + i) * 5, verts[i][0], verts[i][1]);
-            ctx.stroke();
-          }
-          ctx.restore();
-          // 体（とげとげの形の中だけ表示）
-          ctx.save();
-          ctx.beginPath(); ctx.moveTo(verts[0][0], verts[0][1]);
-          for (let i = 1; i < N; i++) ctx.lineTo(verts[i][0], verts[i][1]);
-          ctx.closePath(); ctx.clip();
-          drawGanjaCat(catX, cy2, 'run', 0);
-          ctx.restore();
-          // 首は常に表示
-          ctx.save(); headClip(); drawGanjaCat(catX, cy2, 'run', 0); ctx.restore();
-          // 生えている縁の赤い光
-          ctx.save();
-          ctx.shadowColor = "#ff0000"; ctx.shadowBlur = 8; ctx.strokeStyle = "rgba(255, 50, 50, " + (0.9 - 0.4 * p) + ")"; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.moveTo(verts[0][0], verts[0][1]);
-          for (let i = 1; i < N; i++) ctx.lineTo(verts[i][0], verts[i][1]);
-          ctx.closePath(); ctx.stroke();
-          ctx.restore();
-          // 目の赤い光（小さく）
-          ctx.save(); ctx.globalAlpha = 0.45 + 0.3 * Math.sin(t * 0.3); ctx.fillStyle = "#ff3030";
-          ctx.fillRect(hx + 1, hy + 1, 6, 6); ctx.fillRect(hx + 6, hy + 1, 6, 6);
-          ctx.restore();
-        } else {
-          // ③ 全身がそろい、地面に落ちて着地する
-          const landed = t - REVIVAL_LAND;
-          drawGanjaCat(catX, cy2, landed >= 0 && landed < 14 ? 'hit' : 'run', t);
-          if (landed >= 0 && landed < 40) {   // 着地の緑の閃光とオーラの輪
-            ctx.fillStyle = "rgba(16, 185, 129, " + (0.9 * (1 - landed / 24 > 0 ? 1 - landed / 24 : 0)) + ")"; ctx.fillRect(-10, -10, 260, 180);
-            ctx.strokeStyle = "rgba(16, 185, 129, " + (1 - landed / 40) + ")"; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.ellipse(centerX, 133, 10 + landed * 3, 4 + landed * 0.6, 0, 0, Math.PI * 2); ctx.stroke();
-          }
-        }
-      }
-
-      // --- 瘴気・しずく・砂ぼこり ---
-      revivalFx.forEach(function(p) {
-        if (p.type === 'aura') return;
-        const a = 1 - p.age / p.life;
-        ctx.globalAlpha = Math.max(0, a); ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
-      });
-      ctx.globalAlpha = 1;
-
-      ctx.restore();   // 画面の揺れをもとに戻す
-
-      ctx.fillStyle = "#ff0000"; ctx.font = "bold 11px 'Courier New'"; 
-      ctx.fillText(`SCORE:${score} HI:${hiScore} H-LV:${currentLevel}`, 5, 18);
-      drawStaminaBar();
-
-      if (revivalStep < REVIVAL_TOTAL) {
-        requestAnimationFrame(revivalLoop);
-      } else {
-        isReviving = false;
-        resetGame();
-        isPlaying = true;
-        gameLoop();
-      }
-    }
-
-    function gameLoop() {
-      if (gameOver || isPaused || isReviving) return;
-
-      // ⏱️ 実際に動いているフレームだけ経過時間を積算する
-      const nowTs = performance.now();
-      if (lastFrameTimestamp !== null) {
-        activePlayTime += nowTs - lastFrameTimestamp;
-      }
-      lastFrameTimestamp = nowTs;
-
-      frameCount++;
-      
-      // 先行入力カウンターの更新
-      if (jumpBufferCounter > 0) {
-        jumpBufferCounter--;
-      }
-
-      if (currentStamina < maxStamina) {
-        currentStamina += staminaRecoveryRate;
-        if (currentStamina > maxStamina) currentStamina = maxStamina;
-      }
-
-      if (gameMode === 'HELL') {
-        ctx.fillStyle = "#2d0202";
-        ctx.fillRect(0, 0, 240, 160);
-        currentLevel = (score < 50) ? 1 : 2;
-        gameSpeed = (currentLevel === 1) ? 16.5 : 20.0;
-      } else {
-        ctx.fillStyle = "#8b956d";
-        ctx.fillRect(0, 0, 240, 160);
-        currentLevel = Math.min(10, Math.floor(score / 10) + 1);
-        gameSpeed = speedMap[currentLevel];
-      }
-
-      drawClouds();
-      drawGround();
-
-      let catState = 'run'; if (playerY < 115) catState = 'jump';
-      
-      if (hitFlashFrames > 0) {
-        hitFlashFrames--;
-        if (Math.floor(hitFlashFrames / 4) % 2 === 0) {
-          ctx.globalCompositeOperation = 'lighter';
-          drawGanjaCat(20, playerY, catState, frameCount);
-          ctx.globalCompositeOperation = 'source-over';
-        }
-      } else {
-        drawGanjaCat(20, playerY, catState, frameCount);
-      }
-      
-      let canSpawn = true;
-      if (obstacles.length > 0) {
-        let requiredDistance = (gameMode === 'HELL' ? HELL_GAP_FRAMES : 30) * gameSpeed;
-        if ((240 - obstacles[obstacles.length - 1].x) < requiredDistance) {
-          canSpawn = false;
-        }
-      }
-
-      if (canSpawn && Math.random() < obstacleSpawnChance) { 
-        let type = Math.random() < 0.7 ? "rock" : "crow"; 
-        obstacles.push({x:240, y:type==="rock"?118:60, type:type, width:type==="rock"?20:16, height:type==="rock"?16:10}); 
-      }
-
-      if (frameCount % 75 === 0) {
-        let isDiamond = false;
-        if (gameMode === 'NORMAL' && Math.random() < 0.035) {
-          isDiamond = true;
-        }
-        coins.push({
-          x: 240, 
-          y: Math.random() > 0.5 ? 100 : 60, 
-          collected: false, 
-          isDiamond: isDiamond
-        });
-      }
-      
-      for (let i = obstacles.length - 1; i >= 0; i--) {
-        let o = obstacles[i];
-        o.x -= gameSpeed;
-        if (o.type === "rock") drawRock(o.x, o.y); else drawCrow(o.x, o.y, frameCount);
-        
-        if (o.x < 20+22 && o.x+o.width > 20+2 && playerY+14 > o.y && playerY < o.y+o.height) { 
-          if (hitFlashFrames > 0) {
-          } else if (gameMode === 'HELL' && hellLives > 1) {
-            hellLives--;
-            hitFlashFrames = 10; 
-            playSound('deflect');
-          } else {
-            endGame(false); 
-            return;
-          }
-        }
-        if (o.x < -30) obstacles.splice(i, 1);
-      }
-
-      for (let i = coins.length - 1; i >= 0; i--) {
-        let c = coins[i];
-        if(!c.collected){
-          c.x -= gameSpeed; 
-          
-          if (c.isDiamond) {
-            drawDiamond(c.x, c.y); 
-          } else {
-            drawGanjaCoin(c.x, c.y);
-          }
-
-          if (c.x < 20+28 && c.x > 20-5 && playerY+14 > c.y-9 && playerY-10 < c.y+9) { 
-            c.collected = true;
-            
-            let gainedScore = c.isDiamond ? 10 : coinValue;
-            score += gainedScore; 
-            
-            if(score > hiScore) hiScore = score; 
-            playSound('coin'); 
-            
-            if (score >= 150) { 
-              score = 150;      
-              if (gameMode === 'HELL') currentLevel = 2; else currentLevel = 10;
-              endGame(true);
-              return;
-            }
-          }
-        }
-        if (c.x < -20) coins.splice(i, 1);
-      }
-
-      ctx.fillStyle = (gameMode === 'HELL') ? "#ff0000" : "#000"; 
-      ctx.font = "bold 11px 'Courier New'"; 
-      let lvText = (gameMode === 'HELL') ? `H-LV:${currentLevel}` : `LV:${currentLevel}`;
-      ctx.fillText(`SCORE:${score} HI:${hiScore} ${lvText}`, 5, 18);
-
-      drawStaminaBar();
-
-      // 重力計算と着地判定
-      playerVelocityY += 1.0; 
-      playerY += playerVelocityY;
-
-      if (playerY >= 115) { 
-        playerY = 115;
-        playerVelocityY = 0; 
-        isJumping = false;
-
-        // 🚀 着地時に先行入力が残っていれば即座にジャンプを実行
-        if (jumpBufferCounter > 0 && currentStamina >= 1) {
-          playerVelocityY = -12.3;
-          isJumping = true;
-          currentStamina -= 1;
-          jumpBufferCounter = 0;
-          playSound('jump');
-        }
-      }
-
-      requestAnimationFrame(gameLoop);
-    }
-
-    function explosionLoop() {
-      if (!isExploding) return;
-      
-      ctx.fillStyle = "#2d0202"; ctx.fillRect(0, 0, 240, 160);
-      drawClouds(); 
-      drawGround();
-      obstacles.forEach(function(o) { if (o.type === "rock") drawRock(o.x, o.y); else drawCrow(o.x, o.y, frameCount); });
-      
-      coins.forEach(function(c) { 
-        if (!c.collected) {
-          if (c.isDiamond) {
-            drawDiamond(c.x, c.y);
-          } else {
-            drawGanjaCoin(c.x, c.y);
-          }
-        } 
-      });
-
-      let aliveParticles = false;
-      particles.forEach(function(p) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.6; 
-        if (p.y < 160) {
-          aliveParticles = true;
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.size, p.size);
-        }
-      });
-
-      ctx.fillStyle = "#ff0000"; ctx.font = "bold 11px 'Courier New'"; 
-      ctx.fillText(`SCORE:${score} HI:${hiScore} H-LV:${currentLevel}`, 5, 18);
-
-      if (aliveParticles) {
-        requestAnimationFrame(explosionLoop);
-      } else {
-        isExploding = false;
-        showGameOverUI(false); 
-      }
-    }
-
-    function endGame(isClear) {
-      gameOver = true;
-      lastFrameTimestamp = null;
-      isSaving = true;
-
-      if (!isClear) {
-        if (gameMode === 'HELL') {
-          isExploding = true;
-          playSound('explosion');
-          particles = [];
-          for (let i = 0; i < 40; i++) {
-            particles.push({
-              x: 20 + 11, y: playerY + 7, 
-              vx: (Math.random() - 0.5) * 14,
-              vy: (Math.random() - 1.5) * 10,
-              size: Math.random() * 4 + 1,
-              color: Math.random() > 0.3 ? "#1a1a1a" : "#ff0000" 
-            });
-          }
-          explosionLoop();
-          return;
-        } else {
-          playSound('hit');
-          drawGanjaCat(20, playerY, 'hit', frameCount);
-        }
-      }
-      showGameOverUI(isClear);
-    }
-
-    function showGameOverUI(isClear) {
-      if (isClear) {
-        const rewardOverlay = document.getElementById("rewardOverlay");
-        if (rewardOverlay) {
-          rewardOverlay.style.display = "flex";
-          try { updateRewardUI(); } catch (e) {}
-          return; 
-        }
-      }
-
-      ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.fillRect(0,0,240,160);
-      ctx.textAlign = "center";
-      
-      ctx.fillStyle = "#fff";
-      ctx.font = "bold 20px 'Courier New'"; ctx.fillText("GAME OVER", 120, 60);
-      
-      ctx.fillStyle = "#FFD700";
-      ctx.font = "bold 12px 'Courier New'";
-      ctx.fillText(`YOU SCORED ${score} POINTS`, 120, 82);
-
-      ctx.fillStyle = "#00FF00"; 
-      ctx.font = "bold 10px 'Courier New'";
-      
-      try {
-        let actualLevel = typeof currentLevel !== 'undefined' ? currentLevel : 1;
-        if (gameMode === "HELL") {
-          ctx.fillText(`[ H-LV.${actualLevel} ]`, 120, 98);
-        } else {
-          ctx.fillText(`[ LV.${actualLevel} ]`, 120, 98);
-        }
-      } catch (err) {}
-
-      // 👤 ゲスト（ウォレットもXアカも無し）は、スコアを記録しない
-      if (playerIdentity() === "Guest") {
-        isSaving = false;
-        ctx.textAlign = "center";
-        ctx.font = "bold 8px 'Courier New'"; ctx.fillStyle = "#fbbf24";
-        ctx.fillText("GUEST: SCORE NOT RECORDED", 120, 109);
-        ctx.font = "bold 10px 'Courier New'"; ctx.fillStyle = "#ccc";
-        ctx.fillText("A / SPACE : REPLAY", 120, 123);
-        ctx.fillText("SELECT    : MODE MENU", 120, 137);
-        ctx.font = "bold 8px 'Courier New'";
-        ctx.fillText("CONNECT WALLET / ENTER X ID ON TITLE", 120, 153);
-        ctx.textAlign = "left";
-        return;
-      }
-
-      isSaving = true;
-
-      captureSavingArea();
-      ctx.font = "bold 10px 'Courier New'"; 
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "center";
-      ctx.fillText("NOW SAVING SCORE...", 108, 122);
-      ctx.textAlign = "left"; 
-      
-      startSavingAnimation();
-      sendScoreToGAS(playerIdentity(), score, gameMode, "", activePlayTime);
-    }
-
-    // 🐱 「NOW SAVING SCORE...」の右側で、小さいキャラクターをテクテク歩かせる
-    let savingAnimTimer = null;
-    let savingAnimStep = 0;
-    let savingAnimBackup = null;
-    // 🖼️ 「保存中」の文字を出す前の、画面下部(y=106〜)の元の絵を保存しておく。
-    //    保存完了時に、黒い帯を重ねず、これに戻して「NOW SAVING SCORE...」を消すために使う
-    let savingAreaBackup = null;
-    function captureSavingArea() {
-      savingAreaBackup = ctx.getImageData(0, 106, 240, 54);
-    }
-    const SAVING_ANIM_X = 172, SAVING_ANIM_Y = 100, SAVING_ANIM_W = 40, SAVING_ANIM_H = 30;
-
-    function startSavingAnimation() {
-      savingAnimStep = 0;
-      // キャラクターを描く場所の「元の背景」を保存しておく(消すときに重ね塗りせず、これに戻す)
-      savingAnimBackup = ctx.getImageData(SAVING_ANIM_X, SAVING_ANIM_Y, SAVING_ANIM_W, SAVING_ANIM_H);
-      if (savingAnimTimer) clearInterval(savingAnimTimer);
-      savingAnimTimer = setInterval(function() {
-        if (!isSaving) {
-          stopSavingAnimation();
-          return;
-        }
-        savingAnimStep += 3;
-        ctx.save();
-        // 前のフレームのキャラクターを消す(重ね塗りではなく、元の背景に戻す)
-        if (savingAnimBackup) {
-          ctx.putImageData(savingAnimBackup, SAVING_ANIM_X, SAVING_ANIM_Y);
-        }
-        ctx.translate(178, 113);
-        ctx.scale(0.55, 0.55);
-        drawGanjaCat(0, 0, 'run', savingAnimStep);
-        ctx.restore();
-      }, 120);
-    }
-
-    function stopSavingAnimation() {
-      if (savingAnimTimer) {
-        clearInterval(savingAnimTimer);
-        savingAnimTimer = null;
-      }
-    }
-
-    function sendScoreToGAS(tId, sc, mode, wallet, playTime, retriesLeft) {
-      isSaving = true;
-
-      // 🕐 ゲーム開始直後の一瞬など、sessionTokenがまだ届いていない場合は
-      // 少し待ってから再試行する（最大5秒 = 100ms × 50回。Val Town経由で
-      // 往復が1段階増えた分、以前より長めに待つ）
-      if (!sessionToken && retriesLeft === undefined) retriesLeft = 50;
-      if (!sessionToken && retriesLeft > 0) {
-        setTimeout(function() {
-          sendScoreToGAS(tId, sc, mode, wallet, playTime, retriesLeft - 1);
-        }, 100);
-        return;
-      }
-
-      // 🎁 ウォレットアドレス付き＝クリア報酬のクレーム。それ以外は通常のスコア保存
-      var isClaim = !!wallet;
-
-      // 🛟 保険：22秒たっても応答が返ってこなければ、強制的にフリーズを解除する
-      var safetyTimer = setTimeout(function() {
-        if (isSaving) {
-          console.warn("[DEBUG] 22秒タイムアウトで強制解除。使用したtoken:", sessionToken, new Date().toISOString());
-          finishScoreSave();
-        }
-      }, 22000);
-
-      console.log("[DEBUG] submitScoreFromGame リクエスト送信。使用するtoken:", sessionToken, new Date().toISOString());
-
-      callGasApi("submitScoreFromGame", {
-        twitterId: tId,
-        score: sc,
-        mode: mode,
-        walletAddress: wallet,
-        sessionToken: sessionToken,
-        playTime: playTime
-      }).then(function(response){
-        clearTimeout(safetyTimer);
-        console.log("[DEBUG] submitScoreFromGame 応答受信:", JSON.stringify(response), new Date().toISOString());
-        if (response && response.status === "error") {
-          if (isClaim) {
-            alert("⚠️ 報酬の送信に失敗した可能性があります。\n詳細: " + response.message + "\n※届いていない場合はお知らせください。");
-          } else {
-            // サーバーが書き込み前に弾いた場合(セッション無効など)は、スコアが保存されていない。
-            // OKを押させるポップアップは出さず、画面下に小さく知らせるだけにする
-            console.warn("[DEBUG] 通常保存でサーバーエラー:", response.message);
-            finishScoreSave();
-            showSaveNotice();
-            return;
-          }
-        }
-        finishScoreSave();
-      }).catch(function(error){
-        clearTimeout(safetyTimer);
-        console.error("[DEBUG] submitScoreFromGame 通信失敗:", error, new Date().toISOString());
-        if (isClaim) {
-          // 報酬クレームの通信失敗は、黙って進めると「届いた」と誤解されるので必ず知らせる
-          alert("⚠️ 通信エラーが発生しました。\n詳細: " + (error && error.message ? error.message : error) + "\n※報酬の送信を確認できませんでした。届いていない場合はお知らせください。");
-        }
-        // 通常のゲームオーバー時は、ポップアップは出さず、画面下に小さく知らせるだけで次へ進む
-        finishScoreSave();
-        if (!isClaim) showSaveNotice();
-      });
-    }
-
-    // 📢 保存に失敗した可能性があるとき、ゲーム画面の下部に白文字で小さく知らせる
-    //    (OKボタンを押させない。すぐ次のプレイに進めるようにするため)
-    function showSaveNotice() {
-      ctx.save();
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#ccc";
-      ctx.font = "bold 8px 'Courier New'";
-      ctx.fillText("SCORE MAY NOT BE SAVED", 120, 147);
-      ctx.fillText("TRY SWITCHING WI-FI / MOBILE DATA", 120, 156);
-      ctx.restore();
-    }
-
-    function finishScoreSave() {
-      isSaving = false; 
-      isClaiming = false;
-      stopSavingAnimation();
-      // 歩くキャラクターと「NOW SAVING SCORE...」を消して、元の絵に戻す(黒い帯は使わない)
-      if (savingAnimBackup) {
-        ctx.putImageData(savingAnimBackup, SAVING_ANIM_X, SAVING_ANIM_Y);
-      }
-      if (savingAreaBackup) {
-        ctx.putImageData(savingAreaBackup, 0, 106);
-        savingAreaBackup = null;
-      }
-      ctx.save();
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#ccc"; ctx.font = "bold 10px 'Courier New'";
-      ctx.fillText("A / SPACE : REPLAY", 120, 118);
-      ctx.fillText("SELECT    : MODE MENU", 120, 133);
-      ctx.restore();
-      
-    }
-
+    // 画面リサイズ対応（元のUIスケール維持）
     function resizeGame() {
       const wrapper = document.getElementById("gameWrapper");
       if (!wrapper) return;
@@ -2494,72 +340,608 @@
       wrapper.style.transform = `translate(-50%, -50%) scale(${scale})`;
     }
     window.addEventListener("resize", resizeGame);
-    
-    // ⌨️ キーの押しっぱなし対策：押し続けても、2回目以降（オートリピート）は無視する。
-    //    リプレイやジャンプは、いったんキーを離して「押し直した」ときだけ反応する
-    const heldKeys = {};
-    window.addEventListener("keyup", function(e) { delete heldKeys[e.code]; });
-    window.addEventListener("blur", function() { for (const k in heldKeys) delete heldKeys[k]; });
-    window.addEventListener("keydown", function(e) { 
-      if (e.repeat || heldKeys[e.code]) {   // 押しっぱなしで繰り返し届くキー入力は、何もしない
-        heldKeys[e.code] = true;
-        if (e.code === "Space" || e.code === "ArrowUp" || e.code === "Enter") e.preventDefault();
-        return;
-      }
-      heldKeys[e.code] = true;
-      if (humanChecking) {   // 人間チェック中のキー入力
-        e.preventDefault();
-        const hs = keyToSym(e.code);
-        if (hs) humanCheckInput(hs);
-        return;
-      }
-      if (isReviving) { 
-        if (e.code === "Space" || e.code === "Enter") e.preventDefault();
-        return;
-      }
-      if (confirmTitle) {
-        e.preventDefault();
-        if (e.code === "KeyA" || e.code === "KeyZ") answerTitleConfirm(true);
-        else if (e.code === "KeyB" || e.code === "KeyX" || e.code === "Escape") answerTitleConfirm(false);
-        return;
-      }
-      if (e.code === "Space" || e.code === "ArrowUp") {
-          e.preventDefault(); 
-          if (!showLeaderboard) triggerJump(); 
-      }
-      if (e.code === "Enter") togglePause();
-      if (e.code === "KeyM" || e.code === "Backspace") showLeaderboardScreen(); 
-      
-      if (showLeaderboard) {
-        if (e.code === "ArrowLeft") changeLeaderboardPage(-1);
-        if (e.code === "ArrowRight") changeLeaderboardPage(1);
-      }
-    });
+    resizeGame();
 
-    function handleCanvasInteraction(e) {
-        if (isReviving || confirmTitle) return; 
-        if (showLeaderboard) {
-            const rect = canvas.getBoundingClientRect();
-            let clientX = e.clientX;
-            if (e.touches && e.touches.length > 0) {
-                clientX = e.touches[0].clientX;
-            }
-            const x = clientX - rect.left;
-            if (x < rect.width / 2) {
-                changeLeaderboardPage(-1); 
-            } else {
-                changeLeaderboardPage(1);  
-            }
-        } else {
-            triggerJump();
-        }
+    // =========================================================
+    // 🔊 レトロ効果音システム (Web Audio API)
+    // =========================================================
+    let audioCtx = null;
+    let isSoundOn = true;
+
+    function unlockAudio() {
+      if (!isSoundOn) return;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(function() {});
+      }
     }
 
-    canvas.addEventListener("mousedown", handleCanvasInteraction);
-    canvas.addEventListener("touchstart", function(e) {
-      e.preventDefault(); 
-      handleCanvasInteraction(e);
-    }, { passive: false });
+    ["pointerdown", "touchstart", "click", "keydown"].forEach(function(ev) {
+      window.addEventListener(ev, unlockAudio, { passive: true });
+    });
+
+    const btnSoundToggle = document.getElementById("btnSoundToggle");
+    if (btnSoundToggle) {
+      btnSoundToggle.addEventListener("click", function(e) {
+        e.stopPropagation();
+        isSoundOn = !isSoundOn;
+        this.textContent = isSoundOn ? "🔊 SFX ON" : "🔇 SFX OFF";
+        this.classList.toggle("is-on", isSoundOn);
+        if (isSoundOn) {
+          unlockAudio();
+          playSfx("pickup");
+        }
+      });
+    }
+
+    function playSfx(type) {
+      if (!isSoundOn || !audioCtx || audioCtx.state !== "running") return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "step") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(170, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.045);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+          osc.start(now);
+          osc.stop(now + 0.045);
+        } else if (type === "pickup") {
+          osc.type = "square";
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.09);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === "deliver") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.setValueAtTime(990, now + 0.07);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === "lang") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // 🌐 EN / JP 言語切り替え（デフォルト: EN）
+    // =========================================================
+    let currentLang = "en";
+    try {
+      const savedLang = localStorage.getItem("gcr_redirect_lang");
+      if (savedLang === "jp" || savedLang === "en") currentLang = savedLang;
+    } catch (e) {}
+
+    // 運ぶ荷物リスト（全13種類・日英ラベル付き）
+    const LUGGAGE_ITEMS = [
+      { id: "wardrobe", en: "ANTIQUE WARDROBE", jp: "外国製のタンス",   w: 18, h: 24 },
+      { id: "table",    en: "WOODEN TABLE",     jp: "テーブル",         w: 22, h: 14 },
+      { id: "chair",    en: "DINING CHAIR",     jp: "椅子",             w: 14, h: 18 },
+      { id: "fridge",   en: "REFRIGERATOR",     jp: "冷蔵庫",           w: 16, h: 24 },
+      { id: "washer",   en: "WASHING MACHINE",  jp: "洗濯機",           w: 16, h: 18 },
+      { id: "pizza",    en: "HOT PIZZA",        jp: "ピザ",             w: 18, h: 14 },
+      { id: "beer",     en: "CANNED BEER",      jp: "缶ビール",         w: 12, h: 16 },
+      { id: "apple",    en: "FRESH APPLE",      jp: "リンゴ",           w: 14, h: 14 },
+      { id: "banana",   en: "RIPE BANANA",      jp: "バナナ",           w: 16, h: 14 },
+      { id: "coin",     en: "GANJA COIN",       jp: "コイン",           w: 18, h: 18 },
+      { id: "diamond",  en: "RARE DIAMOND",     jp: "ダイヤ",           w: 16, h: 18 },
+      { id: "crow",     en: "CROW BUDDY",       jp: "カラス",           w: 18, h: 14 },
+      { id: "rock",     en: "HEAVY ROCK",       jp: "岩",               w: 20, h: 16 }
+    ];
+
+    let currentItem = LUGGAGE_ITEMS[0];
+
+    function updateCaptionText() {
+      const captionEl = document.getElementById("itemCaption");
+      if (!captionEl || !currentItem) return;
+      if (currentLang === "jp") {
+        captionEl.textContent = "運搬中: " + currentItem.jp;
+      } else {
+        captionEl.textContent = "MOVING: " + currentItem.en;
+      }
+    }
+
+    function applyLanguage() {
+      const badgeEl = document.getElementById("movingBadge");
+      const noticeEl = document.getElementById("noticeText");
+      const subEl = document.getElementById("noticeSub");
+      const btnLabelEl = document.getElementById("moveBtnLabel");
+      const langEnEl = document.getElementById("langEn");
+      const langJpEl = document.getElementById("langJp");
+
+      if (langEnEl) langEnEl.classList.toggle("active", currentLang === "en");
+      if (langJpEl) langJpEl.classList.toggle("active", currentLang === "jp");
+
+      if (currentLang === "jp") {
+        document.documentElement.lang = "ja";
+        if (badgeEl) badgeEl.textContent = "お引越しのお知らせ";
+        if (noticeEl) {
+          noticeEl.classList.add("is-jp");
+          noticeEl.innerHTML = '<span class="notice-highlight">GANJA CAT RUN</span> は、<br><span class="notice-highlight">GAME CAT</span> へ引っ越しました';
+        }
+        if (subEl) subEl.textContent = "新しいお家で冒険を続けよう！";
+        if (btnLabelEl) btnLabelEl.textContent = "GAME CAT へ移動する";
+      } else {
+        document.documentElement.lang = "en";
+        if (badgeEl) badgeEl.textContent = "MOVING NOTICE";
+        if (noticeEl) {
+          noticeEl.classList.remove("is-jp");
+          noticeEl.innerHTML = '<span class="notice-highlight">GANJA CAT RUN</span> has moved to <span class="notice-highlight">GAME CAT</span>';
+        }
+        if (subEl) subEl.textContent = "Continue your adventure at our new home!";
+        if (btnLabelEl) btnLabelEl.textContent = "GO TO GAME CAT";
+      }
+
+      updateCaptionText();
+    }
+
+    const btnLangToggle = document.getElementById("btnLangToggle");
+    if (btnLangToggle) {
+      btnLangToggle.addEventListener("click", function(e) {
+        e.stopPropagation();
+        currentLang = (currentLang === "en") ? "jp" : "en";
+        try { localStorage.setItem("gcr_redirect_lang", currentLang); } catch (err) {}
+        applyLanguage();
+        unlockAudio();
+        playSfx("lang");
+      });
+    }
+
+    // =========================================================
+    // 🎨 引越しアニメーション（古い家 → 新しい家へ荷物運搬ループ）
+    // =========================================================
+    const canvas = document.getElementById("movingCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const clouds = [
+      { x: 35, y: 14, w: 28, speed: 0.12 },
+      { x: 145, y: 20, w: 34, speed: 0.08 },
+      { x: 220, y: 12, w: 24, speed: 0.15 }
+    ];
+    const groundDots = [];
+    for (let i = 0; i < 28; i++) {
+      groundDots.push({ x: (i * 19) % 268, y: 96 + (i % 3) * 4, w: (i % 2) + 2 });
+    }
+
+    let state = "emerge";
+    let stateTimer = 0;
+    let frameCount = 0;
+
+    const OLD_DOOR_X = 32;
+    const NEW_DOOR_X = 216;
+    const GROUND_Y = 78;
+
+    let catX = OLD_DOOR_X;
+    let catDir = 1;
+    let lastItemId = "";
+    let itemX = OLD_DOOR_X;
+    let itemY = GROUND_Y;
+    let dustParticles = [];
+
+    function pickRandomItem() {
+      const candidates = LUGGAGE_ITEMS.filter(function(it) { return it.id !== lastItemId; });
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      lastItemId = chosen.id;
+      currentItem = chosen;
+      updateCaptionText();
+    }
+
+    function spawnDust(x, y, color) {
+      for (let i = 0; i < 6; i++) {
+        dustParticles.push({
+          x: x + (Math.random() - 0.5) * 10,
+          y: y,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -0.5 - Math.random() * 1.2,
+          life: 16 + Math.floor(Math.random() * 8),
+          color: color || "#ffffff"
+        });
+      }
+    }
+
+    function drawOldHouse() {
+      const hx = 6, hy = 46;
+      ctx.fillStyle = "#5c3a21";
+      ctx.beginPath();
+      ctx.moveTo(hx - 4, hy + 16);
+      ctx.lineTo(hx + 22, hy);
+      ctx.lineTo(hx + 48, hy + 16);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#b8a990";
+      ctx.fillRect(hx + 2, hy + 16, 40, 32);
+
+      ctx.fillStyle = "#7c6f5b";
+      ctx.fillRect(hx + 6, hy + 22, 2, 7);
+      ctx.fillRect(hx + 8, hy + 27, 2, 5);
+      ctx.fillRect(hx + 34, hy + 34, 4, 2);
+
+      ctx.fillStyle = "#3b3228";
+      ctx.fillRect(hx + 7, hy + 23, 10, 10);
+      ctx.fillStyle = "#78716c";
+      ctx.fillRect(hx + 8, hy + 24, 8, 8);
+      ctx.fillStyle = "#3b3228";
+      ctx.fillRect(hx + 11, hy + 24, 2, 8);
+
+      ctx.fillStyle = "#291d12";
+      ctx.fillRect(hx + 23, hy + 24, 13, 24);
+      ctx.fillStyle = "#6b4423";
+      ctx.fillRect(hx + 21, hy + 24, 4, 24);
+
+      ctx.fillStyle = "#475569";
+      ctx.fillRect(hx + 8, hy + 11, 28, 7);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 5px 'Courier New'";
+      ctx.textAlign = "center";
+      ctx.fillText("OLD", hx + 22, hy + 16);
+      ctx.textAlign = "left";
+    }
+
+    function drawNewHouse() {
+      const hx = 204, hy = 34;
+      ctx.fillStyle = "#b91c1c";
+      ctx.fillRect(hx + 42, hy + 2, 7, 14);
+
+      ctx.fillStyle = "#059669";
+      ctx.beginPath();
+      ctx.moveTo(hx - 4, hy + 20);
+      ctx.lineTo(hx + 28, hy);
+      ctx.lineTo(hx + 60, hy + 20);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(hx + 2, hy + 20, 52, 40);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillRect(hx + 2, hy + 56, 52, 4);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.arc(hx + 28, hy + 13, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#0284c7";
+      ctx.fillRect(hx + 33, hy + 28, 14, 14);
+      ctx.fillStyle = "#fef08a";
+      ctx.fillRect(hx + 34, hy + 29, 12, 12);
+      ctx.fillStyle = "#0284c7";
+      ctx.fillRect(hx + 39, hy + 29, 2, 12);
+      ctx.fillRect(hx + 34, hy + 34, 12, 2);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(hx + 10, hy + 34, 15, 26);
+      ctx.fillStyle = "#10b981";
+      ctx.fillRect(hx + 23, hy + 34, 4, 26);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(hx + 8, hy + 22, 40, 8);
+      ctx.fillStyle = "#34d399";
+      ctx.font = "bold 5px 'Courier New'";
+      ctx.textAlign = "center";
+      ctx.fillText("GAME CAT", hx + 28, hy + 28);
+      ctx.textAlign = "left";
+    }
+
+    function drawGanjaCat(x, y, frame, facingRight, carrying) {
+      ctx.save();
+      if (!facingRight) {
+        ctx.translate(x * 2 + 24, 0);
+        ctx.scale(-1, 1);
+      }
+
+      const bodyColor = "#87CEEB";
+      const stripeColor = "#4169E1";
+      const eyeColor = "#ffffff";
+      const subEyeColor = "#00FFFF";
+
+      ctx.fillStyle = bodyColor;
+      ctx.fillRect(x, y, 22, 14);
+      ctx.fillStyle = stripeColor;
+      ctx.fillRect(x + 4, y, 3, 14);
+      ctx.fillRect(x + 11, y, 3, 14);
+
+      const hx = x + 16;
+      const hy = y - 10;
+      ctx.fillStyle = bodyColor;
+      ctx.fillRect(hx, hy, 12, 12);
+      ctx.fillStyle = stripeColor;
+      ctx.fillRect(hx + 4, hy, 2, 4);
+      ctx.fillStyle = bodyColor;
+      ctx.fillRect(hx + 2, hy - 3, 3, 3);
+      ctx.fillRect(hx + 9, hy - 3, 3, 3);
+
+      ctx.fillStyle = eyeColor; ctx.fillRect(hx + 2, hy + 2, 4, 4);
+      ctx.fillStyle = "#FF69B4"; ctx.fillRect(hx + 2, hy + 2, 2, 1); ctx.fillRect(hx + 2, hy + 3, 1, 2);
+      ctx.fillStyle = "#FFD700"; ctx.fillRect(hx + 4, hy + 2, 2, 1); ctx.fillRect(hx + 5, hy + 3, 1, 2);
+      ctx.fillStyle = subEyeColor; ctx.fillRect(hx + 3, hy + 4, 2, 1); ctx.fillRect(hx + 4, hy + 5, 1, 1);
+      ctx.fillStyle = "#9370DB"; ctx.fillRect(hx + 3, hy + 3, 1, 1);
+
+      ctx.fillStyle = eyeColor; ctx.fillRect(hx + 7, hy + 2, 4, 4);
+      ctx.fillStyle = "#FF69B4"; ctx.fillRect(hx + 7, hy + 2, 2, 1); ctx.fillRect(hx + 7, hy + 3, 1, 2);
+      ctx.fillStyle = "#FFD700"; ctx.fillRect(hx + 9, hy + 2, 2, 1); ctx.fillRect(hx + 10, hy + 3, 1, 2);
+      ctx.fillStyle = subEyeColor; ctx.fillRect(hx + 8, hy + 4, 2, 1); ctx.fillRect(hx + 9, hy + 5, 1, 1);
+      ctx.fillStyle = "#9370DB"; ctx.fillRect(hx + 8, hy + 3, 1, 1);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(x + 28, y - 2, 6, 2);
+      ctx.fillStyle = "#ff0000";
+      ctx.fillRect(x + 33, y - 2, 1, 2);
+      if (frame % 24 < 12) {
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        ctx.fillRect(x + 34, y - 5, 2, 2);
+      }
+
+      ctx.fillStyle = bodyColor;
+      if (carrying) {
+        ctx.fillRect(x + 12, y - 8, 3, 9);
+        ctx.fillRect(x + 18, y - 8, 3, 9);
+      }
+
+      if (frame % 16 < 8) {
+        ctx.fillRect(x + 1, y + 14, 4, 4);
+        ctx.fillRect(x + 12, y + 14, 4, 4);
+      } else {
+        ctx.fillRect(x + 5, y + 14, 4, 4);
+        ctx.fillRect(x + 17, y + 14, 4, 4);
+      }
+
+      ctx.restore();
+    }
+
+    function drawLuggage(item, cx, bottomY, frame) {
+      const id = item.id;
+      ctx.save();
+
+      if (id === "wardrobe") {
+        const x = cx - 9, y = bottomY - 24;
+        ctx.fillStyle = "#6b3e1e"; ctx.fillRect(x, y, 18, 22);
+        ctx.fillStyle = "#4a2810"; ctx.fillRect(x - 1, y - 2, 20, 3);
+        ctx.fillRect(x + 1, y + 22, 3, 2); ctx.fillRect(x + 14, y + 22, 3, 2);
+        ctx.strokeStyle = "#8c542b"; ctx.lineWidth = 1;
+        ctx.strokeRect(x + 2, y + 2, 6, 13);
+        ctx.strokeRect(x + 10, y + 2, 6, 13);
+        ctx.fillStyle = "#ffd700";
+        ctx.fillRect(x + 7, y + 8, 1, 2); ctx.fillRect(x + 10, y + 8, 1, 2);
+        ctx.fillRect(x + 8, y + 18, 2, 1);
+      } else if (id === "table") {
+        const x = cx - 11, y = bottomY - 14;
+        ctx.fillStyle = "#9a5b25"; ctx.fillRect(x, y, 22, 3);
+        ctx.fillStyle = "#6b3e1e";
+        ctx.fillRect(x + 2, y + 3, 3, 11);
+        ctx.fillRect(x + 17, y + 3, 3, 11);
+      } else if (id === "chair") {
+        const x = cx - 7, y = bottomY - 18;
+        ctx.fillStyle = "#8c542b";
+        ctx.fillRect(x, y, 3, 18);
+        ctx.fillRect(x, y + 2, 11, 3);
+        ctx.fillRect(x, y + 9, 13, 3);
+        ctx.fillRect(x + 10, y + 12, 3, 6);
+      } else if (id === "fridge") {
+        const x = cx - 8, y = bottomY - 24;
+        ctx.fillStyle = "#e2e8f0"; ctx.fillRect(x, y, 16, 24);
+        ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1; ctx.strokeRect(x, y, 16, 24);
+        ctx.fillStyle = "#94a3b8"; ctx.fillRect(x, y + 8, 16, 1);
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(x + 12, y + 3, 2, 4);
+        ctx.fillRect(x + 12, y + 11, 2, 6);
+      } else if (id === "washer") {
+        const x = cx - 8, y = bottomY - 18;
+        ctx.fillStyle = "#f1f5f9"; ctx.fillRect(x, y, 16, 18);
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 1; ctx.strokeRect(x, y, 16, 18);
+        ctx.fillStyle = "#38bdf8"; ctx.fillRect(x + 2, y + 2, 4, 2);
+        ctx.fillStyle = "#0ea5e9";
+        ctx.beginPath(); ctx.arc(cx, y + 11, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#334155"; ctx.stroke();
+      } else if (id === "pizza") {
+        const y = bottomY - 14;
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.moveTo(cx - 8, y);
+        ctx.lineTo(cx + 8, y);
+        ctx.lineTo(cx, bottomY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#d97706"; ctx.fillRect(cx - 8, y - 2, 16, 3);
+        ctx.fillStyle = "#ef4444";
+        ctx.fillRect(cx - 3, y + 3, 2, 2);
+        ctx.fillRect(cx + 2, y + 4, 2, 2);
+        ctx.fillRect(cx - 1, y + 8, 2, 2);
+      } else if (id === "beer") {
+        const x = cx - 5, y = bottomY - 15;
+        ctx.fillStyle = "#f59e0b"; ctx.fillRect(x, y + 2, 10, 12);
+        ctx.fillStyle = "#cbd5e1"; ctx.fillRect(x, y, 10, 2); ctx.fillRect(x, y + 14, 10, 2);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(x + 2, y + 5, 6, 5);
+        ctx.fillStyle = "#b45309"; ctx.fillRect(x + 3, y + 6, 4, 3);
+      } else if (id === "apple") {
+        const y = bottomY - 7;
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath(); ctx.arc(cx, y, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#78350f"; ctx.fillRect(cx - 1, y - 9, 2, 3);
+        ctx.fillStyle = "#22c55e"; ctx.fillRect(cx + 1, y - 9, 4, 2);
+        ctx.fillStyle = "#fca5a5"; ctx.fillRect(cx - 3, y - 3, 2, 2);
+      } else if (id === "banana") {
+        const y = bottomY - 2;
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(cx - 2, y - 8, 8, 0.2, Math.PI * 0.85);
+        ctx.stroke();
+        ctx.fillStyle = "#78350f";
+        ctx.fillRect(cx + 5, y - 7, 2, 2);
+      } else if (id === "coin") {
+        const y = bottomY - 9;
+        ctx.fillStyle = "#ffd700";
+        ctx.beginPath(); ctx.arc(cx, y, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#b8860b"; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = "#10b981";
+        ctx.fillRect(cx - 1, y - 5, 2, 10);
+        ctx.fillRect(cx - 4, y - 1, 8, 2);
+      } else if (id === "diamond") {
+        const y = bottomY - 9;
+        ctx.fillStyle = "#00FFFF";
+        ctx.beginPath();
+        ctx.moveTo(cx, y - 8);
+        ctx.lineTo(cx + 6, y - 2);
+        ctx.lineTo(cx + 3, y + 7);
+        ctx.lineTo(cx - 3, y + 7);
+        ctx.lineTo(cx - 6, y - 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1; ctx.stroke();
+      } else if (id === "crow") {
+        const x = cx - 8, y = bottomY - 10;
+        ctx.fillStyle = "#111111";
+        ctx.fillRect(x, y, 16, 8);
+        ctx.fillRect(x + 14, y - 2, 6, 6);
+        ctx.fillStyle = "#ff8c00"; ctx.fillRect(x + 20, y, 3, 2);
+        ctx.fillStyle = "#111111";
+        if (frame % 24 < 12) {
+          ctx.fillRect(x + 3, y - 5, 9, 5);
+        } else {
+          ctx.fillRect(x + 3, y + 4, 9, 5);
+        }
+      } else if (id === "rock") {
+        const x = cx - 10, y = bottomY - 16;
+        ctx.fillStyle = "#444444"; ctx.fillRect(x, y, 20, 16);
+        ctx.fillStyle = "#666666"; ctx.fillRect(x + 2, y + 2, 6, 6); ctx.fillRect(x + 12, y + 8, 5, 5);
+        ctx.fillStyle = "#222222"; ctx.fillRect(x + 5, y + 10, 8, 4);
+      }
+
+      ctx.restore();
+    }
+
+    // 初期化（アイテム選択 & 言語適用）
+    pickRandomItem();
+    applyLanguage();
+
+    function updateAndDraw() {
+      frameCount++;
+      stateTimer++;
+
+      ctx.fillStyle = "#8b956d";
+      ctx.fillRect(0, 0, 268, 112);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
+      clouds.forEach(function(c) {
+        ctx.fillRect(c.x, c.y, c.w, 6);
+        ctx.fillRect(c.x + 4, c.y - 3, c.w - 8, 3);
+        c.x -= c.speed;
+        if (c.x + c.w < 0) c.x = 270;
+      });
+
+      ctx.fillStyle = "#444444";
+      ctx.fillRect(0, 94, 268, 18);
+      ctx.fillStyle = "#222222";
+      ctx.fillRect(0, 94, 268, 2);
+      groundDots.forEach(function(d) {
+        ctx.fillRect(d.x, d.y, d.w, 2);
+      });
+
+      drawOldHouse();
+      drawNewHouse();
+
+      const CARRY_SPEED = 1.35;
+      const RETURN_SPEED = 1.85;
+
+      if (state === "emerge") {
+        catX = OLD_DOOR_X;
+        catDir = 1;
+        const jumpArc = Math.sin(Math.min(stateTimer / 22, 1) * Math.PI) * 14;
+        itemX = OLD_DOOR_X + 12;
+        itemY = (GROUND_Y - 12) - jumpArc;
+
+        if (stateTimer === 1) {
+          spawnDust(OLD_DOOR_X + 8, 92, "#e2e8f0");
+          playSfx("pickup");
+        }
+        if (stateTimer >= 24) {
+          state = "carry";
+          stateTimer = 0;
+        }
+      } else if (state === "carry") {
+        catDir = 1;
+        catX += CARRY_SPEED;
+        const bob = (frameCount % 16 < 8) ? 0 : 1;
+        itemX = catX + 13;
+        itemY = GROUND_Y - 12 + bob;
+
+        if (frameCount % 16 === 0) playSfx("step");
+
+        if (catX >= NEW_DOOR_X - 24) {
+          catX = NEW_DOOR_X - 24;
+          state = "deliver";
+          stateTimer = 0;
+          spawnDust(NEW_DOOR_X, 92, "#34d399");
+          playSfx("deliver");
+        }
+      } else if (state === "deliver") {
+        catDir = 1;
+        const progress = Math.min(stateTimer / 18, 1);
+        itemX = (catX + 13) + progress * 14;
+        itemY = (GROUND_Y - 12) + progress * 8;
+
+        if (stateTimer >= 20) {
+          state = "return";
+          stateTimer = 0;
+        }
+      } else if (state === "return") {
+        catDir = -1;
+        catX -= RETURN_SPEED;
+        if (frameCount % 14 === 0) playSfx("step");
+
+        if (catX <= OLD_DOOR_X) {
+          catX = OLD_DOOR_X;
+          pickRandomItem();
+          state = "emerge";
+          stateTimer = 0;
+        }
+      }
+
+      const isCarrying = (state === "emerge" || state === "carry");
+      drawGanjaCat(catX, GROUND_Y, frameCount, catDir === 1, isCarrying);
+
+      if (state !== "return") {
+        drawLuggage(currentItem, itemX, itemY, frameCount);
+      }
+
+      for (let i = dustParticles.length - 1; i >= 0; i--) {
+        const p = dustParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, 2, 2);
+        if (p.life <= 0) dustParticles.splice(i, 1);
+      }
+
+      requestAnimationFrame(updateAndDraw);
+    }
+
+    requestAnimationFrame(updateAndDraw);
   </script>
 </body>
 </html>
